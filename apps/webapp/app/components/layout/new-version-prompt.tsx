@@ -18,6 +18,7 @@
  * @see {@link file://./../../routes/_layout+/_layout.tsx} - where it is mounted
  */
 import { RefreshCwIcon } from "lucide-react";
+import { brand } from "~/config/brand";
 import { useBuildVersionChecks, useNewVersion } from "~/hooks/use-new-version";
 import {
   ReloadAppButton,
@@ -56,7 +57,7 @@ export function NewVersionPrompt() {
           <p className="text-gray-600">
             {hasUnsavedForms
               ? UNSAVED_CHANGES_RELOAD_HINT
-              : "Reload to get the latest version of Shelf."}
+              : `Reload to get the latest version of ${brand.name}.`}
           </p>
         </div>
         <ReloadAppButton size="xs" className="shrink-0" />

@@ -127,7 +127,7 @@ describe("PUSH_MESSAGES", () => {
   it.each(Object.entries(MESSAGES))(
     "%s titles without the email subject's site name",
     (_event, message) => {
-      expect(message.title).not.toContain(" - shelf.nu");
+      expect(message.title).not.toContain(" - Asset Tracker");
       expect(message.title).not.toContain(" - Shelf");
     }
   );
@@ -304,18 +304,18 @@ describe("email subjects", () => {
         ] as const
       ).map((eventType) => bookingEmailSubject(eventType, "Camera kit"))
     ).toEqual([
-      "✅ Booking reserved (Camera kit) - shelf.nu",
-      "🔔 Checkout reminder (Camera kit) - shelf.nu",
-      "🔔 Checkin reminder (Camera kit) - shelf.nu",
-      "🎉 Booking complete (Camera kit) - shelf.nu",
-      "⚠️ Overdue booking (Camera kit) - shelf.nu",
-      "⚠️ Still overdue (Camera kit) - shelf.nu",
-      "❌ Booking cancelled (Camera kit) - shelf.nu",
-      "↩️ Booking reverted to draft (Camera kit) - shelf.nu",
-      "Booking extended (Camera kit) - shelf.nu",
-      "Booking shortened (Camera kit) - shelf.nu",
-      "🗑️ Booking deleted (Camera kit) - shelf.nu",
-      "📝 Booking updated (Camera kit) - shelf.nu",
+      "✅ Booking reserved (Camera kit) - Asset Tracker",
+      "🔔 Checkout reminder (Camera kit) - Asset Tracker",
+      "🔔 Checkin reminder (Camera kit) - Asset Tracker",
+      "🎉 Booking complete (Camera kit) - Asset Tracker",
+      "⚠️ Overdue booking (Camera kit) - Asset Tracker",
+      "⚠️ Still overdue (Camera kit) - Asset Tracker",
+      "❌ Booking cancelled (Camera kit) - Asset Tracker",
+      "↩️ Booking reverted to draft (Camera kit) - Asset Tracker",
+      "Booking extended (Camera kit) - Asset Tracker",
+      "Booking shortened (Camera kit) - Asset Tracker",
+      "🗑️ Booking deleted (Camera kit) - Asset Tracker",
+      "📝 Booking updated (Camera kit) - Asset Tracker",
     ]);
   });
 
@@ -331,11 +331,11 @@ describe("email subjects", () => {
         ] as const
       ).map((event) => auditEmailSubject(event, "Q4 count"))
     ).toEqual([
-      `🔍 You've been assigned to audit: "Q4 count" - shelf.nu`,
-      `🔔 Audit due in 24 hours: "Q4 count" - shelf.nu`,
-      `🔔 Audit due in 4 hours: "Q4 count" - shelf.nu`,
-      `🔔 Audit due in 1 hour: "Q4 count" - shelf.nu`,
-      `⚠️ Audit overdue: "Q4 count" - shelf.nu`,
+      `🔍 You've been assigned to audit: "Q4 count" - Asset Tracker`,
+      `🔔 Audit due in 24 hours: "Q4 count" - Asset Tracker`,
+      `🔔 Audit due in 4 hours: "Q4 count" - Asset Tracker`,
+      `🔔 Audit due in 1 hour: "Q4 count" - Asset Tracker`,
+      `⚠️ Audit overdue: "Q4 count" - Asset Tracker`,
     ]);
   });
 
@@ -352,7 +352,7 @@ describe("email subjects", () => {
       ],
     ] as const;
     for (const [message, subject] of pairs) {
-      expect(`${message.title} - shelf.nu`).toBe(subject);
+      expect(`${message.title} - Asset Tracker`).toBe(subject);
     }
   });
 });

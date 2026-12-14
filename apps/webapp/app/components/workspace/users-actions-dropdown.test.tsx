@@ -192,7 +192,7 @@ describe("TeamUsersActionsDropdown: log out of Shelf", () => {
   });
 
   const logoutButton = () =>
-    screen.queryByRole("button", { name: /log out of shelf/i });
+    screen.queryByRole("button", { name: /log out of asset tracker/i });
 
   it.each([
     ["a workspace without SSO", { enabledSso: false, isSSO: true }],
@@ -230,7 +230,7 @@ describe("TeamUsersActionsDropdown: log out of Shelf", () => {
         enabledSso: true,
       });
 
-      expect(isLocked(/log out of shelf/i)).toBe(false);
+      expect(isLocked(/log out of asset tracker/i)).toBe(false);
     }
   );
 
@@ -244,7 +244,7 @@ describe("TeamUsersActionsDropdown: log out of Shelf", () => {
       enabledSso: true,
     });
 
-    expect(isLocked(/log out of shelf/i)).toBe(true);
+    expect(isLocked(/log out of asset tracker/i)).toBe(true);
   });
 
   it("is locked on the signed-in member themselves", () => {
@@ -257,6 +257,6 @@ describe("TeamUsersActionsDropdown: log out of Shelf", () => {
       enabledSso: true,
     });
 
-    expect(isLocked(/log out of shelf/i)).toBe(true);
+    expect(isLocked(/log out of asset tracker/i)).toBe(true);
   });
 });

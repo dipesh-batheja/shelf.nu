@@ -10,6 +10,7 @@ import {
   Text,
 } from "@react-email/components";
 import colors from "tailwindcss/colors";
+import { brand } from "~/config/brand";
 import { CustomEmailFooter } from "~/emails/components/custom-footer";
 import { LogoForEmail } from "~/emails/logo";
 import { styles } from "~/emails/styles";
@@ -100,7 +101,7 @@ export function assetAlertEmailText({
 
   const note = isOwner
     ? `You are receiving this email because the original person was removed from workspace ${workspaceName}.`
-    : `This email was sent to ${user.email} because it is part of the Shelf workspace ${workspaceName}.
+    : `This email was sent to ${user.email} because it is part of the ${brand.name} workspace ${workspaceName}.
 If you think you weren't supposed to have received this email please contact the owner of the workspace.`;
 
   const recurrence = recurrenceLine(
@@ -127,7 +128,7 @@ ${SERVER_URL}/assets/${asset.id}
 ${note}
 ${customEmailFooter ? `\n---\n${customEmailFooter}` : ""}
 Thanks,
-The Shelf Team
+${brand.emailSignOff}
 `;
 }
 
@@ -276,7 +277,7 @@ function AssetAlertEmailTemplate({
               <Text style={{ ...styles.p, marginBottom: "10px" }}>
                 This email was sent to{" "}
                 <span style={{ fontWeight: "bold" }}>{user.email}</span> because
-                it is part of the Shelf workspace{" "}
+                it is part of the {brand.name} workspace{" "}
                 <span style={{ fontWeight: "bold" }}>{workspaceName}</span>.
               </Text>
               <Text style={{ ...styles.p, marginBottom: "48px" }}>

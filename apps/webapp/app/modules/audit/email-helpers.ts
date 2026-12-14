@@ -1,3 +1,4 @@
+import { brand } from "~/config/brand";
 import type { AuditForEmail } from "~/emails/audit-updates-template";
 import { auditUpdatesTemplateString } from "~/emails/audit-updates-template";
 import { sendEmail, sendEmailAndWait } from "~/emails/mail.server";
@@ -68,7 +69,7 @@ To view the audit, follow the link below:
 ${SERVER_URL}/audits/${auditId}/overview${orgQuery}
 ${customEmailFooter ? `\n---\n${customEmailFooter}\n` : ""}
 Thanks,
-The Shelf Team
+${brand.emailSignOff}
 `;
 };
 
@@ -336,7 +337,7 @@ export function sendAuditCancelledEmails({
 
       sendEmail({
         to: assignment.user.email,
-        subject: `❌ Audit cancelled: "${audit.name}" - shelf.nu`,
+        subject: `❌ Audit cancelled: "${audit.name}" - ${brand.name}`,
         text: auditCancelledEmailContent({
           auditName: audit.name,
           assetsCount: assetCount,
@@ -418,7 +419,7 @@ export function sendAuditCompletedEmail({
 
       sendEmail({
         to: assignment.user.email,
-        subject: `✅ Audit completed: "${audit.name}" - shelf.nu`,
+        subject: `✅ Audit completed: "${audit.name}" - ${brand.name}`,
         text: auditCompletedEmailContent({
           auditName: audit.name,
           assetsCount: assetCount,

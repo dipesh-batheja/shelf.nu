@@ -1,8 +1,8 @@
 {
-  "name": "shelf",
+  "name": "Asset Tracker",
   "lang": "en-US",
-  "short_name": "shelf",
-  "description": "Open Source Asset and Equipment tracking software that lets you create QR asset labels, manage and overview your assets across locations.",
+  "short_name": "Asset Tracker",
+  "description": "Asset and equipment tracking: QR labels, custody, locations and bookings.",
   "start_url": "/",
   "display": "standalone",
   "scope": "/",
@@ -10,7 +10,13 @@
   "background_color": "#FFFFFF",
   "icons": [
     {
-      "src": "/static/images/shelf-logo-x512.png",
+      "src": "/static/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/brand/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

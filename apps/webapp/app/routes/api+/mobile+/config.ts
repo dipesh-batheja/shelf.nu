@@ -19,6 +19,7 @@
  * @see {@link file://./resolve-server.ts} — how the app learns which server
  */
 import { data, type LoaderFunctionArgs } from "react-router";
+import { brand } from "~/config/brand";
 import { config } from "~/config/shelf.config";
 import { readCompanionVersion } from "~/utils/companion-version";
 import {
@@ -71,7 +72,7 @@ function companionVersionFromEnv(name: string, value: string): string | null {
  */
 export function loader(_args: LoaderFunctionArgs) {
   return data({
-    name: INSTANCE_NAME || "Shelf",
+    name: INSTANCE_NAME || `${brand.name}`,
     supabaseUrl: SUPABASE_URL,
     supabaseAnonKey: SUPABASE_ANON_PUBLIC,
     mobileApiVersion: MOBILE_API_VERSION,

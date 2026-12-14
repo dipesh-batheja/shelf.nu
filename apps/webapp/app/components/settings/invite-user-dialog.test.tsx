@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import type * as BrandModule from "~/config/brand";
 import {
   ROLE_DESCRIPTIONS,
   ROLE_LABELS,
@@ -17,6 +18,13 @@ import {
 
 import InviteUserDialog from "./invite-user-dialog";
 import { ROLES_HELP_URL } from "./roles-help-link";
+
+// why: the vendor's help links are hidden in this white-label build; these
+// tests cover the screen with them on
+vi.mock("~/config/brand", async (importOriginal) => {
+  const { brand } = await importOriginal<typeof BrandModule>();
+  return { brand: { ...brand, vendorLinks: true } };
+});
 
 // why: the dialog's fetcher form posts to the invite route, which needs a data
 // router; an idle stub keeps the render about the role picker.

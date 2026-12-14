@@ -26,6 +26,7 @@ import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { updateDynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import { fileErrorAtom, assetImageValidateFileAtom } from "~/atoms/file";
+import { brand } from "~/config/brand";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useDiscardRemount } from "~/hooks/use-discard-remount";
@@ -1607,7 +1608,7 @@ const AssetFormInner = ({
               <FormRow
                 rowLabel={"Barcodes"}
                 className="border-b-0"
-                subHeading="Add additional barcodes to this asset (Code 128, Code 39, or Data Matrix). Note: Each asset automatically gets a default Shelf QR code for tracking."
+                subHeading={`Add additional barcodes to this asset (Code 128, Code 39, or Data Matrix). Note: Each asset automatically gets a default ${brand.name} QR code for tracking.`}
               >
                 <BarcodesInput
                   ref={barcodesInputRef}
@@ -1756,6 +1757,8 @@ const TRACKING_METHOD_KB_URL =
  * method is locked by then and the question is what to do about it.
  */
 function TrackingMethodGuideLink({ isEditMode }: { isEditMode: boolean }) {
+  if (!brand.vendorLinks) return null;
+
   return (
     <Button
       to={

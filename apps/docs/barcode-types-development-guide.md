@@ -278,7 +278,7 @@ const columnToTypeMap: Record<string, BarcodeType> = {
 
 #### 6.3 Update CSV Template
 
-**File:** `public/static/shelf.nu-example-asset-import-from-content-with-barcodes.csv`
+**File:** `public/static/asset-tracker-example-asset-import-from-content-with-barcodes.csv`
 
 ```csv
 title,description,barcode_Code128,barcode_Code39,barcode_DataMatrix,barcode_YourNewType

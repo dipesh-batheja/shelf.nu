@@ -13,6 +13,7 @@
  * @see {@link file://./flow.tsx} Upload, preview and confirm stages
  * @see {@link file://./../../../routes/_layout+/assets.import.tsx} Route handler
  */
+import { brand } from "~/config/brand";
 import { formatCount } from "~/modules/asset-import/format";
 import type { AssetImportStatusPayload } from "~/modules/asset-import/types";
 import { useBarcodePermissions } from "~/utils/permissions/use-barcode-permissions";
@@ -129,8 +130,8 @@ function ImportContentBody({
           variant="link"
           to={
             canUseBarcodes
-              ? "/static/shelf.nu-example-asset-import-from-content-with-barcodes.csv"
-              : "/static/shelf.nu-example-asset-import-from-content.csv"
+              ? "/static/asset-tracker-example-asset-import-from-content-with-barcodes.csv"
+              : "/static/asset-tracker-example-asset-import-from-content.csv"
           }
           target="_blank"
           download
@@ -142,8 +143,8 @@ function ImportContentBody({
 
       <p className="my-4 text-[14px] text-gray-600">
         Already have a spreadsheet from another tool? Upload it as it is. Before
-        anything is imported, you will check how each of its columns maps to a
-        Shelf field.
+        anything is imported, you will check how each of its columns maps to a{" "}
+        {brand.name} field.
       </p>
 
       <div className="my-5 flex flex-col gap-4">
@@ -226,13 +227,14 @@ function ImportContentBody({
           <div>
             <h5 className="font-semibold">QR codes</h5>
             <p className="text-[14px] text-gray-600">
-              You can link a Shelf QR code to each asset. This is useful if you
-              already have QR codes printed and want to connect them to the
-              assets you're importing. Limitations:
+              You can link a {brand.name} QR code to each asset. This is useful
+              if you already have QR codes printed and want to connect them to
+              the assets you're importing. Limitations:
             </p>
             <ul className="list-inside list-disc pl-2 text-[14px] text-gray-600">
               <li>
-                <b>Existing code</b> - the QR code must already exist in Shelf
+                <b>Existing code</b> - the QR code must already exist in{" "}
+                {brand.name}
               </li>
               <li>
                 <b>No duplicates</b> - each qrId must be unique per asset
@@ -384,17 +386,19 @@ function ImportContentBody({
         </div>
       </div>
 
-      <p className="text-[14px] text-gray-500">
-        Need help preparing your file? Try our{" "}
-        <Button
-          variant="link"
-          to="https://www.shelf.nu/csv-helper"
-          target="_blank"
-        >
-          CSV Helper Tool
-        </Button>
-        .
-      </p>
+      {brand.vendorLinks ? (
+        <p className="text-[14px] text-gray-500">
+          Need help preparing your file? Try our{" "}
+          <Button
+            variant="link"
+            to="https://www.shelf.nu/csv-helper"
+            target="_blank"
+          >
+            CSV Helper Tool
+          </Button>
+          .
+        </p>
+      ) : null}
 
       <ContentImportFlow uploadBlocked={!!runningStatus} />
     </div>

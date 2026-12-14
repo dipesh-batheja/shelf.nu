@@ -11,6 +11,7 @@ import { UnlinkIcon } from "~/components/icons/library";
 import HorizontalTabs from "~/components/layout/horizontal-tabs";
 
 import { Button } from "~/components/shared/button";
+import { brand } from "~/config/brand";
 
 import { db } from "~/database/db.server";
 import { useSearchParams } from "~/hooks/search-params";
@@ -103,7 +104,7 @@ export default function QrLink() {
               <p className="text-gray-600">
                 {comesFromClaim
                   ? "Thanks for claiming the code. Now its time to link it to a kit or asset."
-                  : "This code is part of your Shelf environment but is not linked with an asset. Would you like to link it?"}
+                  : `This code is part of your ${brand.name} environment but is not linked with an asset. Would you like to link it?`}
               </p>
             </div>
             <div className="flex flex-col justify-center gap-2">

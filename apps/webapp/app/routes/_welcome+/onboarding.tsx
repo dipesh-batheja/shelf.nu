@@ -27,6 +27,7 @@ import {
   CollapsibleTrigger,
 } from "~/components/shared/collapsible";
 import When from "~/components/when/when";
+import { brand } from "~/config/brand";
 import { config } from "~/config/shelf.config";
 import { sendEmail } from "~/emails/mail.server";
 import { onboardingEmailText } from "~/emails/onboarding-email";
@@ -54,7 +55,7 @@ import { getUserByID, updateUser } from "~/modules/user/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { getClientIpFromHeaders } from "~/utils/client-ip.server";
 import { setCookie } from "~/utils/cookies.server";
-import { ENABLE_PREMIUM_FEATURES, SMTP_FROM } from "~/utils/env";
+import { ENABLE_PREMIUM_FEATURES, SMTP_FROM, SUPPORT_EMAIL } from "~/utils/env";
 import { isZodValidationError, makeShelfError } from "~/utils/error";
 import { isFormProcessing } from "~/utils/form";
 import { getValidationErrors } from "~/utils/http";
@@ -137,10 +138,7 @@ function createOnboardingSchema({
       timeline: optionalTrimmedField,
     })
     .superRefine(
-      (
-        { password, confirmPassword, jobTitle, teamSize, companyName },
-        ctx
-      ) => {
+      ({ password, confirmPassword, jobTitle, teamSize, companyName }, ctx) => {
         if (password !== confirmPassword) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
@@ -280,8 +278,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
     });
 
     const title = "Set up your account";
-    const subHeading =
-      "You are almost ready to use Shelf. We just need some basic information to get you started.";
+    const subHeading = `You are almost ready to use ${brand.name}. We just need some basic information to get you started.`;
 
     return data(
       payload({
@@ -483,10 +480,10 @@ export async function action({ context, request }: ActionFunctionArgs) {
     if (config.sendOnboardingEmail) {
       /** Send onboarding email */
       sendEmail({
-        from: SMTP_FROM || `"Carlos from shelf.nu" <carlos@emails.shelf.nu>`,
-        replyTo: "carlos@shelf.nu",
+        from: SMTP_FROM,
+        replyTo: SUPPORT_EMAIL,
         to: user.email,
-        subject: "🏷️ Welcome to Shelf - can I ask you a question?",
+        subject: `🏷️ Welcome to ${brand.name} - can I ask you a question?`,
         text: onboardingEmailText({ firstName: resolveUserGreetingName(user) }),
       });
     }
@@ -613,7 +610,7 @@ export default function Onboarding() {
         <div>
           <Input
             label="Username"
-            addOn="shelf.nu/"
+            addOn="@"
             autoComplete="username"
             required
             type="text"
@@ -705,7 +702,7 @@ export default function Onboarding() {
             <When truthy={!isPersonalUse && requireCompanyName}>
               <Input
                 label="Company/Organization"
-                placeholder="Shelf Inc."
+                placeholder="Acme Inc."
                 name={zo.fields.companyName()}
                 error={zo.errors.companyName()?.message}
                 defaultValue={companyNameDefault}
@@ -731,7 +728,7 @@ export default function Onboarding() {
                 className="flex w-full items-center justify-between rounded-md border border-gray-200 bg-gray-50 px-4 py-3 text-left font-medium text-gray-700 hover:bg-gray-100"
               >
                 <span>
-                  Help us customize Shelf
+                  Help us customize {brand.name}
                   <span className="ml-1 text-sm font-normal text-gray-500">
                     (optional)
                   </span>

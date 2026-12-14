@@ -86,7 +86,7 @@ describe("notifications tab", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Push arrives on phones where you are signed in to the Shelf app."
+        "Push arrives on phones where you are signed in to the mobile app."
       )
     ).toBeInTheDocument();
   });

@@ -1,3 +1,4 @@
+import { brand } from "~/config/brand";
 import { UpgradeMessage } from "../marketing/upgrade-message";
 import { Button } from "../shared/button";
 
@@ -16,7 +17,7 @@ export const ImportNrmButton = ({
         ? {
             reason: (
               <>
-                Importing is not available on the free tier of shelf.{" "}
+                Importing is not available on the free tier of {brand.name}.{" "}
                 <UpgradeMessage />
               </>
             ),

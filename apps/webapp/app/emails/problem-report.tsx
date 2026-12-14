@@ -19,6 +19,7 @@ import {
   render,
   Text,
 } from "@react-email/components";
+import { brand } from "~/config/brand";
 import { config } from "~/config/shelf.config";
 import { SERVER_URL } from "~/utils/env";
 import { PROBLEM_REPORT_AUDIENCE } from "~/utils/permissions/role-audience";
@@ -112,7 +113,7 @@ function ProblemReportEmailTemplate(props: ProblemReportEmailProps) {
 
           <Text style={{ marginTop: "24px", ...styles.p }}>
             Thanks, <br />
-            The Shelf Team
+            {brand.emailSignOff}
           </Text>
 
           <CustomEmailFooter footerText={props.customEmailFooter} />
@@ -163,7 +164,7 @@ The issue is saved in the asset's activity. Reply to this email to answer ${
 View asset: ${assetUrl(props.assetId)}
 ${props.customEmailFooter ? `\n---\n${props.customEmailFooter}\n` : ""}
 Thanks,
-The Shelf Team
+${brand.emailSignOff}
 
 This email was sent to ${
   props.recipientEmail

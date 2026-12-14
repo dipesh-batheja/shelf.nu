@@ -13,6 +13,7 @@ import { ErrorContent } from "~/components/errors";
 import type { HeaderData } from "~/components/layout/header/types";
 import { Button } from "~/components/shared/button";
 import { CardTitle } from "~/components/shared/card";
+import { brand } from "~/config/brand";
 import { useDisabled } from "~/hooks/use-disabled";
 import { EMAIL_FOOTER_MAX_LENGTH } from "~/modules/email-footer/constants";
 import { processEmailFooter } from "~/modules/email-footer/email-footer-validator.server";
@@ -296,7 +297,7 @@ export default function EmailSettingsPage() {
  */
 const EMAIL_PREVIEW_VIEW_BUTTON_STYLE = {
   display: "inline-block",
-  backgroundColor: "#EF6820",
+  backgroundColor: brand.colors.primary.DEFAULT,
   color: "white",
   fontSize: "14px",
   fontWeight: "700",
@@ -334,7 +335,7 @@ function EmailPreview({
         <p>
           <span className="text-gray-400">From:</span>{" "}
           <span className="text-gray-700">
-            Shelf &lt;notifications@shelf.nu&gt;
+            {brand.name} &lt;notifications@example.com&gt;
           </span>
         </p>
         <p>
@@ -344,7 +345,7 @@ function EmailPreview({
         <p>
           <span className="text-gray-400">Subject:</span>{" "}
           <span className="text-gray-700">
-            ✅ Booking reserved (Office Equipment Booking) - shelf.nu
+            ✅ Booking reserved (Office Equipment Booking) - {brand.name}
           </span>
         </p>
       </div>
@@ -378,8 +379,8 @@ function EmailPreview({
               }}
             >
               <img
-                src="/static/images/logo-full-color(x2).png"
-                alt="Shelf logo"
+                src={brand.logoPath.fullLogo}
+                alt={`${brand.name} logo`}
                 style={{ height: "32px", width: "auto" }}
               />
             </div>
@@ -475,7 +476,7 @@ function EmailPreview({
                 marginBottom: "32px",
               }}
             >
-              &copy; 2026 Shelf.nu
+              {brand.name}
             </p>
           </div>
         </div>

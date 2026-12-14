@@ -66,7 +66,7 @@ const OWNER_ID = "user-owner";
 const ORG_ID = "org-1";
 
 const CONTACT_OWNER = "Contact the workspace owner for more information.";
-const CONTACT_SUPPORT = "Contact Shelf support for more information.";
+const CONTACT_SUPPORT = "Contact Asset Tracker support for more information.";
 
 /** A request from the companion acting in `ORG_ID`. */
 function mobileRequest() {

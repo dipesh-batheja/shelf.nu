@@ -10,6 +10,7 @@
  * @see {@link file://./../import-content/flow.tsx} the flow that owns the answer
  * @see {@link file://./../../../modules/import-mapping/apply.ts} how it is applied
  */
+import { brand } from "~/config/brand";
 import type { QuantityTracking } from "~/modules/import-mapping/types";
 import { tw } from "~/utils/tw";
 
@@ -56,7 +57,7 @@ export function QuantityTrackingChoice({
       </legend>
       <p className="mb-3 text-[14px] text-gray-600">
         Your file has a quantity column but no type column. Pick how its rows
-        come into Shelf.
+        come into {brand.name}.
       </p>
       <div className="flex flex-col gap-2">
         {OPTIONS.map((option) => {

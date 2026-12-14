@@ -9,6 +9,7 @@
  * @see {@link file://./../asset/utils.server.ts} `ASSET_CSV_HEADERS`
  * @see {@link file://./heuristics.ts} the rule-based matcher
  */
+import { brand } from "~/config/brand";
 
 /** One importable Shelf field, as the mapping review shows it. */
 export type ImportField = {
@@ -72,8 +73,8 @@ export const IMPORT_FIELDS = [
   },
   {
     name: "qrId",
-    label: "Shelf QR ID",
-    hint: "An existing, unlinked Shelf QR code",
+    label: `${brand.name} QR ID`,
+    hint: `An existing, unlinked ${brand.name} QR code`,
   },
   {
     name: "type",

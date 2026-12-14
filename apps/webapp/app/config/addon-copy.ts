@@ -3,14 +3,14 @@
  * Every UI surface (banners, modals, onboarding, emails) should
  * import from here so the wording stays consistent.
  */
+import { brand } from "~/config/brand";
 
 /**
  * Shelf QR codes (creating, printing and scanning them) are free on every
  * plan. Only non-Shelf codes are gated, so every string here says what is
  * included before what the add-on adds.
  */
-const BARCODE_ADDON_DESCRIPTION =
-  "Use barcodes other than Shelf QR codes: Code128, Code39, EAN-13, DataMatrix, or QR codes from another system already on your gear. Shelf QR codes are included in every plan.";
+const BARCODE_ADDON_DESCRIPTION = `Use barcodes other than ${brand.name} QR codes: Code128, Code39, EAN-13, DataMatrix, or QR codes from another system already on your gear. ${brand.name} QR codes are included in every plan.`;
 
 export const BARCODE_ADDON = {
   label: "Alternative Barcodes",
@@ -19,8 +19,7 @@ export const BARCODE_ADDON = {
   description: BARCODE_ADDON_DESCRIPTION,
 
   /** Shorter subtitle for modal headers */
-  subtitle:
-    "Shelf QR codes, printing their labels and scanning them are included in every plan. This add-on is for other barcode formats, or barcodes already on your gear.",
+  subtitle: `${brand.name} QR codes, printing their labels and scanning them are included in every plan. This add-on is for other barcode formats, or barcodes already on your gear.`,
 
   /** Non-owner banner - tells the user to contact the owner */
   nonOwnerDescription: `${BARCODE_ADDON_DESCRIPTION} Contact your workspace owner to enable this add-on.`,

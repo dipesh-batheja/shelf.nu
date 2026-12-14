@@ -15,6 +15,7 @@ import {
 } from "@prisma/client";
 import { redirect } from "react-router";
 import { z } from "zod";
+import { brand } from "~/config/brand";
 import { db } from "~/database/db.server";
 import { sendEmail } from "~/emails/mail.server";
 import { roleChangeTemplateString } from "~/emails/role-change-template";
@@ -526,13 +527,12 @@ export async function resolveUserAction(
        * whom, in which workspace.
        */
       Logger.info(
-        `Team: user ${userId} logged out user ${targetUserId} of Shelf from workspace ${organizationId} (${endedSessions} session(s) ended)`
+        `Team: user ${userId} logged out user ${targetUserId} of ${brand.name} from workspace ${organizationId} (${endedSessions} session(s) ended)`
       );
 
       sendNotification({
         title: "User logged out",
-        message:
-          "They have been signed out of Shelf on every device and must sign in again through your identity provider.",
+        message: `They have been signed out of ${brand.name} on every device and must sign in again through your identity provider.`,
         icon: { name: "success", variant: "success" },
         senderId: userId,
       });

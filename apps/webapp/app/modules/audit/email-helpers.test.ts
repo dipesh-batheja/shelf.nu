@@ -137,7 +137,7 @@ describe("sendAuditAssignedEmail", () => {
 
     expect(sendEmailAndWait).toHaveBeenCalledOnce();
     expect(vi.mocked(sendEmailAndWait).mock.calls[0][0].subject).toBe(
-      `🔍 You've been assigned to audit: "Q4 count" - shelf.nu`
+      `🔍 You've been assigned to audit: "Q4 count" - Asset Tracker`
     );
     expect(sendPush).not.toHaveBeenCalled();
   });
@@ -203,8 +203,8 @@ describe("sendAuditReminderEmail", () => {
 
     await vi.waitFor(() => expect(sendEmail).toHaveBeenCalledTimes(2));
     expect(vi.mocked(sendEmail).mock.calls.map(([p]) => p.subject)).toEqual([
-      `🔔 Audit due in 4 hours: "Q4 count" - shelf.nu`,
-      `🔔 Audit due in 4 hours: "Q4 count" - shelf.nu`,
+      `🔔 Audit due in 4 hours: "Q4 count" - Asset Tracker`,
+      `🔔 Audit due in 4 hours: "Q4 count" - Asset Tracker`,
     ]);
     expect(vi.mocked(sendPush).mock.calls).toEqual([
       [
@@ -234,8 +234,8 @@ describe("sendAuditOverdueEmail", () => {
 
     await vi.waitFor(() => expect(sendEmail).toHaveBeenCalledTimes(2));
     expect(vi.mocked(sendEmail).mock.calls.map(([p]) => p.subject)).toEqual([
-      `⚠️ Audit overdue: "Q4 count" - shelf.nu`,
-      `⚠️ Audit overdue: "Q4 count" - shelf.nu`,
+      `⚠️ Audit overdue: "Q4 count" - Asset Tracker`,
+      `⚠️ Audit overdue: "Q4 count" - Asset Tracker`,
     ]);
     expect(vi.mocked(sendPush).mock.calls).toEqual([
       [

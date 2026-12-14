@@ -11,6 +11,7 @@ import { Card } from "~/components/shared/card";
 import { DateS } from "~/components/shared/date";
 import { InfoTooltip } from "~/components/shared/info-tooltip";
 import When from "~/components/when/when";
+import { brand } from "~/config/brand";
 import { getKitOverviewFields } from "~/modules/kit/fields";
 import { getKit } from "~/modules/kit/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -114,7 +115,7 @@ export default function KitOverview() {
         {kit?.qrCodes?.[0] ? (
           <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
             <span className="w-1/4 text-[14px] font-medium text-gray-900">
-              Shelf QR ID
+              {brand.name} QR ID
             </span>
             <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
               {kit.qrCodes[0].id}
@@ -214,17 +215,19 @@ export default function KitOverview() {
                 content={
                   <>
                     <h6>Barcodes support</h6>
-                    <p>
-                      Want to know more about barcodes? Check out our knowledge
-                      base article on{" "}
-                      <Button
-                        variant="link"
-                        target="_blank"
-                        to="https://www.shelf.nu/knowledge-base/alternative-barcodes"
-                      >
-                        barcode support
-                      </Button>
-                    </p>
+                    {brand.vendorLinks ? (
+                      <p>
+                        Want to know more about barcodes? Check out our
+                        knowledge base article on{" "}
+                        <Button
+                          variant="link"
+                          target="_blank"
+                          to="https://www.shelf.nu/knowledge-base/alternative-barcodes"
+                        >
+                          barcode support
+                        </Button>
+                      </p>
+                    ) : null}
                   </>
                 }
               />

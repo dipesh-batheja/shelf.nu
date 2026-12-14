@@ -1,4 +1,5 @@
 import { Link, Outlet } from "react-router";
+import { SourceCodeLink } from "~/components/brand/source-code-link";
 import { ErrorContent } from "~/components/errors";
 import { ShelfFullLogo } from "~/components/marketing/logos";
 import { usePosition } from "~/hooks/use-position";
@@ -21,6 +22,8 @@ export default function QR() {
         </Link>
 
         <Outlet />
+
+        <SourceCodeLink className="mt-8" />
       </div>
     </div>
   );

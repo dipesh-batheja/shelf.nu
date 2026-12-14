@@ -8,6 +8,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createLayoutLoaderData, OWNER_EMAIL } from "@factories";
+import type * as BrandModule from "~/config/brand";
 import { TooltipProvider } from "../shared/tooltip";
 
 // ── Mocks ──────────────────────────────────────────────
@@ -15,6 +16,13 @@ import { TooltipProvider } from "../shared/tooltip";
 const mockUseRouteLoaderData = vi.fn();
 const mockUseActionData = vi.fn();
 const mockUseNavigation = vi.fn(() => ({ state: "idle" as const }));
+
+// why: the vendor's help links are hidden in this white-label build; these
+// tests cover the screen with them on
+vi.mock("~/config/brand", async (importOriginal) => {
+  const { brand } = await importOriginal<typeof BrandModule>();
+  return { brand: { ...brand, vendorLinks: true } };
+});
 
 // why: isolate component from react-router hooks that depend on a running router
 vi.mock("react-router", async () => {

@@ -7,6 +7,7 @@ import type {
 import { data, redirect, useLoaderData } from "react-router";
 import { z } from "zod";
 import { ChoosePurpose } from "~/components/welcome/choose-purpose";
+import { brand } from "~/config/brand";
 import { db } from "~/database/db.server";
 import { sendAuditTrialWelcomeEmail } from "~/emails/stripe/audit-trial-welcome";
 import { sendBarcodeTrialWelcomeEmail } from "~/emails/stripe/barcode-trial-welcome";
@@ -35,7 +36,7 @@ import { Logger } from "~/utils/logger";
 import { getOrCreateCustomerId } from "~/utils/stripe.server";
 
 export const meta: MetaFunction = () => [
-  { title: appendToMetaTitle("Welcome to shelf.nu") },
+  { title: appendToMetaTitle(`Welcome to ${brand.name}`) },
 ];
 
 export async function loader({ context }: LoaderFunctionArgs) {

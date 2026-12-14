@@ -595,7 +595,7 @@ describe("assets.import column mapping", () => {
                 : column
             )
           ),
-        "Two columns share one Shelf field",
+        "Two columns share one Asset Tracker field",
         "duplicate_targets",
       ],
       [

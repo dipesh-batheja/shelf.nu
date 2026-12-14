@@ -9,6 +9,7 @@ import { Link, useActionData, useNavigation } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { updateDynamicTitleAtom } from "~/atoms/dynamic-title-atom";
+import { brand } from "~/config/brand";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useOrganizationId } from "~/hooks/use-organization-id";
 import {
@@ -344,7 +345,7 @@ export const CustomFieldForm = ({
                     <p>
                       Every value must be a web link, like
                       https://example.com/manual.pdf. It shows as a short link
-                      with the page title when Shelf can read it.
+                      with the page title when {brand.name} can read it.
                     </p>
                     {isEdit && format !== CustomFieldFormat.LINK ? (
                       <p className="mt-2">
@@ -432,12 +433,14 @@ export const CustomFieldForm = ({
               <p>
                 Select asset categories for which you want to use this custom
                 field.{" "}
-                <Link
-                  to="https://www.shelf.nu/knowledge-base/linking-custom-fields-to-categories"
-                  target="_blank"
-                >
-                  Read more
-                </Link>
+                {brand.vendorLinks ? (
+                  <Link
+                    to="https://www.shelf.nu/knowledge-base/linking-custom-fields-to-categories"
+                    target="_blank"
+                  >
+                    Read more
+                  </Link>
+                ) : null}
               </p>
             }
           >

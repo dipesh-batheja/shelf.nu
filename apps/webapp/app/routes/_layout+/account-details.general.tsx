@@ -27,6 +27,7 @@ import {
   UserContactDetailsForm,
   UserContactDetailsFormSchema,
 } from "~/components/user/user-contact-form";
+import { brand } from "~/config/brand";
 import {
   changeEmailAddressHtmlEmail,
   changeEmailAddressTextEmail,
@@ -51,7 +52,7 @@ import { checkExhaustiveSwitch } from "~/utils/check-exhaustive-switch";
 import { getClientIpFromHeaders } from "~/utils/client-ip.server";
 import { delay } from "~/utils/delay";
 import { sendNotification } from "~/utils/emitter/send-notification.server";
-import { ADMIN_EMAIL, SERVER_URL } from "~/utils/env";
+import { ADMIN_EMAIL, SERVER_URL, SUPPORT_EMAIL } from "~/utils/env";
 import { makeShelfError, ShelfError } from "~/utils/error";
 import { payload, error, parseData } from "~/utils/http.server";
 import {
@@ -306,7 +307,8 @@ export async function action({ context, request }: ActionFunctionArgs) {
          * not own.
          */
         sendEmail({
-          to: ADMIN_EMAIL || `"Shelf" <updates@emails.shelf.nu>`,
+          // why: never fall back to the upstream vendor's inbox
+          to: ADMIN_EMAIL || SUPPORT_EMAIL,
           subject: "Delete account request",
           text: `User with id ${userId} and email ${email} has requested to delete their account. \n User: ${SERVER_URL}/admin-dashboard/${userId} \n\n Reason: ${reason}\n\n`,
         });
@@ -314,7 +316,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         sendEmail({
           to: email,
           subject: "Delete account request received",
-          text: `We have received your request to delete your account. It will be processed within 72 hours.\n\n Kind regards,\nthe Shelf team \n\n`,
+          text: `We have received your request to delete your account. It will be processed within 72 hours.\n\n Kind regards,\n${brand.emailSignOff} \n\n`,
         });
 
         sendNotification({
@@ -382,7 +384,7 @@ export async function action({ context, request }: ActionFunctionArgs) {
         // Send email with OTP using our email service
         sendEmail({
           to: newEmail,
-          subject: `🔐 Shelf verification code: ${linkData.properties.email_otp}`,
+          subject: `🔐 ${brand.name} verification code: ${linkData.properties.email_otp}`,
           text: changeEmailAddressTextEmail({
             otp: linkData.properties.email_otp,
             user,

@@ -584,7 +584,7 @@ describe("checkout reminder and overdue pushes", () => {
       "watcher@example.com",
     ]);
     expect(vitest.mocked(sendEmail).mock.calls[0][0].subject).toBe(
-      "🔔 Checkout reminder (Field kit) - shelf.nu"
+      "🔔 Checkout reminder (Field kit) - Asset Tracker"
     );
     expect(vitest.mocked(sendPush).mock.calls).toEqual([
       [
@@ -617,7 +617,7 @@ describe("checkout reminder and overdue pushes", () => {
 
     expect(sendEmail).toHaveBeenCalledTimes(3);
     expect(vitest.mocked(sendEmail).mock.calls[0][0].subject).toBe(
-      "⚠️ Overdue booking (Field kit) - shelf.nu"
+      "⚠️ Overdue booking (Field kit) - Asset Tracker"
     );
     expect(vitest.mocked(sendPush).mock.calls).toEqual([
       [
@@ -731,7 +731,7 @@ describe("checkout reminder and overdue pushes", () => {
 
       expect(sendEmail).toHaveBeenCalledTimes(3);
       expect(vitest.mocked(sendEmail).mock.calls[0][0].subject).toBe(
-        "⚠️ Still overdue (Field kit) - shelf.nu"
+        "⚠️ Still overdue (Field kit) - Asset Tracker"
       );
       expect(vitest.mocked(sendPush).mock.calls).toEqual([
         [

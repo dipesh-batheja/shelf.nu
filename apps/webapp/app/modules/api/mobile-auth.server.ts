@@ -5,6 +5,7 @@ import type {
   OrganizationRoles,
   Prisma,
 } from "@prisma/client";
+import { brand } from "~/config/brand";
 import { db } from "~/database/db.server";
 import { getSupabaseAdmin } from "~/integrations/supabase/client";
 import {
@@ -117,7 +118,7 @@ export async function requireMobileAuth(request: Request) {
   if (!user) {
     throw new ShelfError({
       cause: null,
-      message: "This session does not belong to a Shelf account",
+      message: `This session does not belong to a ${brand.name} account`,
       label: "Auth",
       status: 401,
       shouldBeCaptured: false,
@@ -352,7 +353,7 @@ const CONTACT_OWNER_SUFFIX =
   "Contact the workspace owner for more information.";
 
 /** Disabled workspace, said to everyone: only Shelf staff can switch it back. */
-const CONTACT_SUPPORT_SUFFIX = "Contact Shelf support for more information.";
+const CONTACT_SUPPORT_SUFFIX = `Contact ${brand.name} support for more information.`;
 
 /** Title of the 403 an inactive workspace gets. */
 const MOBILE_WORKSPACE_INACTIVE_TITLE = "Workspace inactive";

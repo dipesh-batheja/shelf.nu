@@ -11,9 +11,9 @@ embedded in the import dialog. Keep it in sync with
 Two ready-to-use CSV templates ship with the app and are linked from the
 import dialog:
 
-- `public/static/shelf.nu-example-asset-import-from-content.csv` - the
+- `public/static/asset-tracker-example-asset-import-from-content.csv` - the
   baseline template (no barcode columns).
-- `public/static/shelf.nu-example-asset-import-from-content-with-barcodes.csv`
+- `public/static/asset-tracker-example-asset-import-from-content-with-barcodes.csv`
   - the same template plus the five `barcode_*` columns. Shown only when
     the workspace has the barcodes add-on.
 

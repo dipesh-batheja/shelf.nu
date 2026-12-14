@@ -1,4 +1,5 @@
 import { Html, Text, Head, render, Container } from "@react-email/components";
+import { brand } from "~/config/brand";
 import { config } from "~/config/shelf.config";
 import { SUPPORT_EMAIL } from "~/utils/env";
 import { CustomEmailFooter } from "./components/custom-footer";
@@ -48,13 +49,13 @@ export function RoleChangeEmailTemplate({
 
           <Text style={{ marginBottom: "32px", ...styles.p }}>
             Thanks, <br />
-            The Shelf team
+            {brand.emailSignOff}
           </Text>
 
           <CustomEmailFooter footerText={customEmailFooter} />
 
           <Text style={{ fontSize: "14px", color: "#344054" }}>
-            This is an automatic email sent from shelf.nu to{" "}
+            This is an automatic email sent from {brand.name} to{" "}
             <span style={{ color: emailPrimaryColor }}>{recipientEmail}</span>.
           </Text>
         </div>

@@ -12,6 +12,7 @@
  */
 import type { BarcodeType } from "@prisma/client";
 import type { OnCodeDetectionSuccessProps } from "~/components/scanner/code-scanner";
+import { brand } from "~/config/brand";
 import { isQrId } from "~/utils/id";
 
 /** What the scan tab does with one detection. */
@@ -67,11 +68,11 @@ export function resolveScanBarcodeOutcome(
   if (type === "qr" && isQrId(value)) {
     return {
       kind: "refused",
-      title: "Shelf QR code detected",
+      title: `${brand.name} QR code detected`,
       message:
         itemType === "kit"
-          ? 'Shelf QR codes cannot be added as barcodes. To add an asset by its code, use "Scan" on the Assets tab. To make this the kit\'s QR code, use "Relink QR Code" in the Actions menu.'
-          : 'Shelf QR codes cannot be added as barcodes. To link this code to the asset, use "Relink QR Code" in the Actions menu.',
+          ? `${brand.name} QR codes cannot be added as barcodes. To add an asset by its code, use "Scan" on the Assets tab. To make this the kit's QR code, use "Relink QR Code" in the Actions menu.`
+          : `${brand.name} QR codes cannot be added as barcodes. To link this code to the asset, use "Relink QR Code" in the Actions menu.`,
     };
   }
 

@@ -80,7 +80,7 @@ describe("ScanBarcodeTab", () => {
     await detect({ value: SHELF_QR_ID, type: "qr" });
 
     expect(scannerProps().paused).toBe(true);
-    expect(scannerProps().errorTitle).toBe("Shelf QR code detected");
+    expect(scannerProps().errorTitle).toBe("Asset Tracker QR code detected");
     expect(scannerProps().errorMessage).toContain("Assets tab");
   });
 

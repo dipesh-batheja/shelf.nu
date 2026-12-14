@@ -49,6 +49,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "~/components/shared/hover-card";
+import { brand } from "~/config/brand";
 import { BADGE_COLORS, type BadgeColorScheme } from "~/utils/badge-colors";
 
 /**
@@ -405,8 +406,8 @@ export function StockStatusBadge({ status, breakdown }: StockStatusBadgeProps) {
                   {breakdown.unitOfMeasure
                     ? ` ${breakdown.unitOfMeasure}`
                     : ""}{" "}
-                  available. Set a min quantity and Shelf will flag this asset
-                  once it drops to that level.
+                  available. Set a min quantity and {brand.name} will flag this
+                  asset once it drops to that level.
                 </p>
                 {breakdown.assetId ? (
                   <Link

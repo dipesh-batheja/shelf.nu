@@ -10,6 +10,8 @@
  * @see {@link file://./../workspace/change-role-dialog.tsx}
  */
 
+import { brand } from "~/config/brand";
+
 /** The knowledge-base article that explains what every role may do. */
 export const ROLES_HELP_URL =
   "https://www.shelf.nu/knowledge-base/user-roles-and-their-permissions";
@@ -19,6 +21,8 @@ export const ROLES_HELP_URL =
  * new tab, since nothing else on the link says so.
  */
 export function RolesHelpLink() {
+  if (!brand.vendorLinks) return null;
+
   return (
     <a
       href={ROLES_HELP_URL}

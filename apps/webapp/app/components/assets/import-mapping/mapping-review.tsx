@@ -13,6 +13,7 @@
  * @see {@link file://./../../../modules/import-mapping/types.ts}
  */
 import type { CustomFieldType } from "@prisma/client";
+import { brand } from "~/config/brand";
 import type { ExistingCustomField } from "~/modules/import-mapping/heuristics";
 import type { MappingSummary } from "~/modules/import-mapping/summary";
 import type {
@@ -127,7 +128,7 @@ export function MappingReview({
           role="status"
           className="mb-3 rounded border border-success-200 bg-success-25 px-4 py-2 text-[14px] text-success-700"
         >
-          Your file already matches Shelf's format.
+          Your file already matches {brand.name}'s format.
         </p>
       ) : null}
 
@@ -142,7 +143,7 @@ export function MappingReview({
                 Sample
               </th>
               <th scope="col" className="px-3 py-2 font-medium">
-                Shelf field
+                {brand.name} field
               </th>
               <th scope="col" className="w-10 px-3 py-2 font-medium">
                 <span className="sr-only">Confidence</span>

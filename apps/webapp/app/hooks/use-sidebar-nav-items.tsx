@@ -24,6 +24,7 @@ import {
 import { useLoaderData } from "react-router";
 import { UpgradeMessage } from "~/components/marketing/upgrade-message";
 import When from "~/components/when/when";
+import { brand } from "~/config/brand";
 import type { loader } from "~/routes/_layout+/_layout";
 import { isPersonalOrg } from "~/utils/organization";
 import type { AdminArea } from "~/utils/permissions/admin-areas";
@@ -320,6 +321,7 @@ export function useSidebarNavItems() {
       to: `https://store.shelf.nu/?ref=shelf_webapp_sidebar`,
       Icon: QrCodeIcon,
       target: "_blank",
+      hidden: !brand.vendorLinks,
     },
     {
       type: "child",

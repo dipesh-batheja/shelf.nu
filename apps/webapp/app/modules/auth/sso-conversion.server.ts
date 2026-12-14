@@ -43,6 +43,7 @@
  * @see {@link file://./../../routes/_layout+/admin-dashboard+/sso-conversion.tsx}
  */
 import type { AuthSession } from "@server/session";
+import { brand } from "~/config/brand";
 import { db } from "~/database/db.server";
 import { getAuthUserById } from "~/modules/auth/service.server";
 import {
@@ -393,8 +394,7 @@ export async function convertAccountToSso({
     if (caseVariantAccounts > 0) {
       throw new ShelfError({
         cause: null,
-        message:
-          "Another Shelf account uses this email address with different letter case. Resolve the duplicate before converting.",
+        message: `Another ${brand.name} account uses this email address with different letter case. Resolve the duplicate before converting.`,
         additionalData: { userId },
         label,
         status: 409,

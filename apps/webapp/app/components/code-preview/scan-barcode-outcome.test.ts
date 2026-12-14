@@ -57,7 +57,7 @@ describe("resolveScanBarcodeOutcome", () => {
 
     expect(outcome).toEqual({
       kind: "refused",
-      title: "Shelf QR code detected",
+      title: "Asset Tracker QR code detected",
       message: expect.stringContaining("Relink QR Code"),
     });
   });

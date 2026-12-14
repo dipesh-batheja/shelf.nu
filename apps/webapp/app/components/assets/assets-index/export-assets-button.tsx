@@ -25,6 +25,7 @@ import { selectedBulkItemsAtom } from "~/atoms/list";
 import { UpgradeMessage } from "~/components/marketing/upgrade-message";
 import { Button } from "~/components/shared/button";
 import { Spinner } from "~/components/shared/spinner";
+import { brand } from "~/config/brand";
 import { useSearchParams } from "~/hooks/search-params";
 import type { AssetIndexLoaderData } from "~/routes/_layout+/assets._index";
 import { isSelectingAllItems } from "~/utils/list";
@@ -187,7 +188,7 @@ export function ExportAssetsButton() {
         disabled={{
           reason: (
             <>
-              Exporting is not available on the free tier of shelf.{" "}
+              Exporting is not available on the free tier of {brand.name}.{" "}
               <UpgradeMessage />
             </>
           ),

@@ -1,3 +1,4 @@
+import { brand } from "~/config/brand";
 import { transporter } from "~/emails/transporter.server";
 import { ShelfError } from "~/utils/error";
 import { isLastAttempt } from "~/utils/job-retry";
@@ -97,7 +98,7 @@ export const triggerEmail = async ({
   try {
     // send mail with defined transport object
     await transporter.sendMail({
-      from: from || SMTP_FROM || `"Shelf" <hello@example.com>`, // sender address
+      from: from || SMTP_FROM || `"${brand.name}" <hello@example.com>`, // sender address
       replyTo: replyTo || SUPPORT_EMAIL, // reply to
       to: toHeader, // list of receivers
       subject, // Subject line

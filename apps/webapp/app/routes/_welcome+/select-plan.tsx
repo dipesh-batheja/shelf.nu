@@ -19,6 +19,7 @@ import {
   selectPlanTrialCopy,
 } from "~/components/welcome/select-plan-intent";
 import { AUDIT_ADDON, BARCODE_ADDON } from "~/config/addon-copy";
+import { brand } from "~/config/brand";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
 import { getAuditAddonPrices } from "~/modules/audit/addon.server";
@@ -44,7 +45,7 @@ import {
 import { tw } from "~/utils/tw";
 
 export const meta: MetaFunction = () => [
-  { title: appendToMetaTitle("Welcome to shelf.nu") },
+  { title: appendToMetaTitle(`Welcome to ${brand.name}`) },
 ];
 
 export async function loader({ context, request }: LoaderFunctionArgs) {

@@ -8,6 +8,7 @@
  * @see {@link file://./service.server.ts}
  */
 import type { Prisma } from "@prisma/client";
+import { brand } from "~/config/brand";
 import { SERVER_URL, SUPPORT_EMAIL } from "~/utils/env";
 import { resolveUserDisplayName } from "~/utils/user";
 import type { InviteWithInviterAndOrg } from "./types";
@@ -95,11 +96,9 @@ export const inviteEmailText = ({
   extraMessage?: string | null;
 }) => `Howdy,
 
-${resolveUserDisplayName(
-  invite.inviter
-)} invites you to join Shelf as a member of ${
-  invite.organization.name
-}'s workspace.
+${resolveUserDisplayName(invite.inviter)} invites you to join ${
+  brand.name
+} as a member of ${invite.organization.name}'s workspace.
 ${
   extraMessage
     ? `
@@ -123,7 +122,7 @@ ${
     : ""
 }
 Thanks,
-The Shelf Team
+${brand.emailSignOff}
 `;
 
 export function splitName(fullName?: string | null): {
@@ -156,7 +155,7 @@ Your access to ${orgName} has been revoked.
 If you think this is a mistake, please contact the organization's administrator.
 ${customEmailFooter ? `\n---\n${customEmailFooter}` : ""}
 Thanks,
-The Shelf Team
+${brand.emailSignOff}
 `;
 
 export const roleChangeEmailText = ({
@@ -176,5 +175,5 @@ Your role in ${orgName} has been changed from ${previousRole} to ${newRole}.
 If you think this is a mistake, please contact the workspace administrator.
 ${customEmailFooter ? `\n---\n${customEmailFooter}` : ""}
 Thanks,
-The Shelf Team
+${brand.emailSignOff}
 `;

@@ -14,6 +14,7 @@ import { useZorm } from "react-zorm";
 import { z } from "zod";
 import Input from "~/components/forms/input";
 import { Button } from "~/components/shared/button";
+import { brand } from "~/config/brand";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
@@ -93,8 +94,7 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
       throw new ShelfError({
         cause: null,
         title: "Sign-in not supported",
-        message:
-          "This version of the Shelf app can't sign in with SSO. Please update the app and try again.",
+        message: `This version of the mobile app can't sign in with SSO. Please update the app and try again.`,
         label: "Auth",
         status: 400,
         shouldBeCaptured: false,
@@ -223,16 +223,18 @@ export default function SSOLogin() {
             </Button>
           </div>
         ) : null}
-        <div>
-          Want to enable SSO for your organization?{" "}
-          <Button
-            as="a"
-            href="mailto:hello@shelf.nu?subject=SSO request"
-            variant="link"
-          >
-            Contact us
-          </Button>
-        </div>
+        {brand.vendorLinks ? (
+          <div>
+            Want to enable SSO for your organization?{" "}
+            <Button
+              as="a"
+              href="mailto:hello@shelf.nu?subject=SSO request"
+              variant="link"
+            >
+              Contact us
+            </Button>
+          </div>
+        ) : null}
       </div>
     </>
   );

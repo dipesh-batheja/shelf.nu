@@ -27625,7 +27625,7 @@ describe("booking emails name who acted", () => {
 
     expectActorLine("Reserved by");
     expectCustodianPushes(["✅ Booking reserved (Test Booking)"]);
-    expectSubjects(["✅ Booking reserved (Test Booking) - shelf.nu"]);
+    expectSubjects(["✅ Booking reserved (Test Booking) - Asset Tracker"]);
   });
 
   it("checkinBooking: Completed by", async () => {
@@ -27670,7 +27670,7 @@ describe("booking emails name who acted", () => {
 
     expectActorLine("Completed by");
     expectCustodianPushes(["🎉 Booking complete (Test Booking)"]);
-    expectSubjects(["🎉 Booking complete (Test Booking) - shelf.nu"]);
+    expectSubjects(["🎉 Booking complete (Test Booking) - Asset Tracker"]);
     const [payload] = vitest.mocked(sendEmail).mock.calls[0];
     expect(payload.html).not.toContain("Checked in by");
   });
@@ -27710,7 +27710,7 @@ describe("booking emails name who acted", () => {
 
     expectActorLine("Cancelled by");
     expectCustodianPushes(["❌ Booking cancelled (Test Booking)"]);
-    expectSubjects(["❌ Booking cancelled (Test Booking) - shelf.nu"]);
+    expectSubjects(["❌ Booking cancelled (Test Booking) - Asset Tracker"]);
     const [payload] = vitest.mocked(sendEmail).mock.calls[0];
     expect(payload.text).toContain(
       'Your booking has been cancelled: "Test Booking".\n' +
@@ -27744,7 +27744,9 @@ describe("booking emails name who acted", () => {
 
     expectActorLine("Reverted by");
     expectCustodianPushes(["↩️ Booking reverted to draft (Test Booking)"]);
-    expectSubjects(["↩️ Booking reverted to draft (Test Booking) - shelf.nu"]);
+    expectSubjects([
+      "↩️ Booking reverted to draft (Test Booking) - Asset Tracker",
+    ]);
   });
 
   it("extendBooking: Extended by", async () => {
@@ -27783,7 +27785,7 @@ describe("booking emails name who acted", () => {
 
     expectActorLine("Extended by");
     expectCustodianPushes(["Booking extended (Test Booking)"]);
-    expectSubjects(["Booking extended (Test Booking) - shelf.nu"]);
+    expectSubjects(["Booking extended (Test Booking) - Asset Tracker"]);
     const [payload] = vitest.mocked(sendEmail).mock.calls[0];
     expect(payload.text).toContain("Your booking has been extended from ");
   });
@@ -27824,7 +27826,7 @@ describe("booking emails name who acted", () => {
 
     expectActorLine("Shortened by");
     expectCustodianPushes(["Booking shortened (Test Booking)"]);
-    expectSubjects(["Booking shortened (Test Booking) - shelf.nu"]);
+    expectSubjects(["Booking shortened (Test Booking) - Asset Tracker"]);
     const [payload] = vitest.mocked(sendEmail).mock.calls[0];
     expect(payload.text).toContain("Your booking has been shortened from ");
   });
@@ -27849,7 +27851,7 @@ describe("booking emails name who acted", () => {
 
     expectActorLine("Deleted by");
     expectCustodianPushes(["🗑️ Booking deleted (Test Booking)"]);
-    expectSubjects(["🗑️ Booking deleted (Test Booking) - shelf.nu"]);
+    expectSubjects(["🗑️ Booking deleted (Test Booking) - Asset Tracker"]);
   });
 
   /** Two reserved bookings, as the bulk actions read them. */
@@ -27888,8 +27890,8 @@ describe("booking emails name who acted", () => {
       "❌ Booking cancelled (Booking 2)",
     ]);
     expectSubjects([
-      "❌ Booking cancelled (Booking 1) - shelf.nu",
-      "❌ Booking cancelled (Booking 2) - shelf.nu",
+      "❌ Booking cancelled (Booking 1) - Asset Tracker",
+      "❌ Booking cancelled (Booking 2) - Asset Tracker",
     ]);
   });
 
@@ -27914,8 +27916,8 @@ describe("booking emails name who acted", () => {
       "🗑️ Booking deleted (Booking 2)",
     ]);
     expectSubjects([
-      "🗑️ Booking deleted (Booking 1) - shelf.nu",
-      "🗑️ Booking deleted (Booking 2) - shelf.nu",
+      "🗑️ Booking deleted (Booking 1) - Asset Tracker",
+      "🗑️ Booking deleted (Booking 2) - Asset Tracker",
     ]);
   });
 
@@ -28254,7 +28256,7 @@ describe("booking emails name who acted", () => {
         userId: "user-2",
       });
 
-      expectSubjects(["✅ Booking reserved (Test Booking) - shelf.nu"]);
+      expectSubjects(["✅ Booking reserved (Test Booking) - Asset Tracker"]);
       expect(sendPush).not.toHaveBeenCalled();
     });
 
@@ -28298,7 +28300,7 @@ describe("booking emails name who acted", () => {
         userId: "user-2",
       });
 
-      expectSubjects(["🎉 Booking complete (Test Booking) - shelf.nu"]);
+      expectSubjects(["🎉 Booking complete (Test Booking) - Asset Tracker"]);
       expect(sendPush).not.toHaveBeenCalled();
     });
   });
@@ -28349,8 +28351,8 @@ describe("booking emails name who acted", () => {
     });
 
     expectSubjects([
-      "🔔 Checkin reminder (Test Booking) - shelf.nu",
-      "Booking extended (Test Booking) - shelf.nu",
+      "🔔 Checkin reminder (Test Booking) - Asset Tracker",
+      "Booking extended (Test Booking) - Asset Tracker",
     ]);
     expectCustodianPushes(["Booking extended (Test Booking)"]);
   });
@@ -28412,7 +28414,7 @@ describe("booking emails name who acted", () => {
         provenance: { surface: "web", method: "quick" },
       });
 
-      expectSubjects(["🔔 Checkin reminder (Test Booking) - shelf.nu"]);
+      expectSubjects(["🔔 Checkin reminder (Test Booking) - Asset Tracker"]);
       expectCustodianPushes(["🔔 Checkin reminder (Test Booking)"]);
     });
 
@@ -28429,7 +28431,7 @@ describe("booking emails name who acted", () => {
         provenance: { surface: "web", method: "quick" },
       });
 
-      expectSubjects(["🔔 Checkin reminder (Test Booking) - shelf.nu"]);
+      expectSubjects(["🔔 Checkin reminder (Test Booking) - Asset Tracker"]);
       expect(sendPush).not.toHaveBeenCalled();
     });
   });
