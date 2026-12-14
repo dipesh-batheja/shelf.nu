@@ -1,8 +1,13 @@
 import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import AppSidebar from "./app-sidebar";
+
+const sidebarState = vi.hoisted(() => ({
+  state: "expanded" as "expanded" | "collapsed",
+  isMobile: false,
+}));
 
 // why: the sidebar frame needs a provider and the viewport hooks it reads
 vi.mock("./sidebar", () => {
@@ -15,7 +20,7 @@ vi.mock("./sidebar", () => {
     SidebarFooter: Slot,
     SidebarHeader: Slot,
     SidebarRail: Slot,
-    useSidebar: () => ({ state: "expanded" }),
+    useSidebar: () => sidebarState,
   };
 });
 
@@ -33,11 +38,38 @@ vi.mock("~/components/marketing/logos", () => ({
 }));
 
 describe("AppSidebar", () => {
+  beforeEach(() => {
+    sidebarState.state = "expanded";
+    sidebarState.isMobile = false;
+  });
+
   it("links to the source code", () => {
     render(<AppSidebar />);
 
     expect(
       screen.getByRole("link", { name: /source code/i })
-    ).toBeInTheDocument();
+    ).toHaveTextContent("Source code");
+  });
+
+  it("keeps the source link as a named icon when collapsed", () => {
+    sidebarState.state = "collapsed";
+
+    render(<AppSidebar />);
+
+    const link = screen.getByRole("link", { name: /source code/i });
+    expect(link.querySelector("svg")).toBeInTheDocument();
+    expect(link).toHaveAttribute("title", "Source code");
+    expect(link.className).not.toContain("hidden");
+  });
+
+  it("keeps the full text in the mobile drawer", () => {
+    // The drawer is full width even when the desktop sidebar is collapsed
+    sidebarState.state = "collapsed";
+    sidebarState.isMobile = true;
+
+    render(<AppSidebar />);
+
+    const link = screen.getByRole("link", { name: /source code/i });
+    expect(link.querySelector("svg")).not.toBeInTheDocument();
   });
 });

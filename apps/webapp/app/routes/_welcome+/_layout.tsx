@@ -1,4 +1,5 @@
 import { Outlet } from "react-router";
+import { SourceCodeLink } from "~/components/brand/source-code-link";
 import { ErrorContent } from "~/components/errors";
 import { useCrisp } from "~/components/marketing/crisp";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
@@ -12,9 +13,10 @@ export default function OnboardingLayout() {
     <div className="relative flex min-h-screen flex-col md:h-full">
       <main className="flex size-full overflow-y-auto">
         <div className="flex size-full flex-col items-center p-6 lg:p-10">
-          <div className="max-h-[calc(100vh-3rem)] w-full overflow-y-auto rounded-xl bg-white shadow-xl md:w-[720px]">
+          <div className="max-h-[calc(100vh-7rem)] w-full overflow-y-auto rounded-xl bg-white shadow-xl md:w-[720px]">
             <Outlet />
           </div>
+          <SourceCodeLink className="mt-4" />
         </div>
         <img
           src="/static/images/bg-overlay1.png"

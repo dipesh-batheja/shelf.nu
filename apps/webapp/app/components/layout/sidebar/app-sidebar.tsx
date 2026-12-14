@@ -17,7 +17,9 @@ import SidebarUserMenu from "./sidebar-user-menu";
 type AppSidebarProps = ComponentProps<typeof Sidebar>;
 
 export default function AppSidebar(props: AppSidebarProps) {
-  const { state } = useSidebar();
+  const { state, isMobile } = useSidebar();
+  // The mobile drawer is always full width, whatever the desktop state is
+  const isIconRail = state === "collapsed" && !isMobile;
   const { topMenuItems, bottomMenuItems } = useSidebarNavItems();
 
   return (
@@ -37,7 +39,7 @@ export default function AppSidebar(props: AppSidebarProps) {
       <SidebarFooter>
         <SidebarNav className="p-0" items={bottomMenuItems} />
         <SidebarUserMenu />
-        <SourceCodeLink className="self-center group-data-[collapsible=icon]:hidden" />
+        <SourceCodeLink className="self-center" iconOnly={isIconRail} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
