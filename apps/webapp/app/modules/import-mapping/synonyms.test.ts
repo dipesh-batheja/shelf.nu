@@ -1,5 +1,6 @@
 import { CustomFieldType } from "@prisma/client";
 import { describe, expect, it } from "vitest";
+import { brand } from "~/config/brand";
 import { IMPORT_FIELDS, isAssetCsvHeader } from "./fields";
 import { buildColumnSamples, proposeByRules } from "./heuristics";
 import { SYNONYM_GROUPS, lookupSynonym, normalizeHeader } from "./synonyms";
@@ -37,6 +38,13 @@ describe("SYNONYM_GROUPS", () => {
     expect(
       ALL_HEADINGS.filter((heading) => shelfNames.has(compact(heading)))
     ).toEqual([]);
+  });
+
+  it("maps a column headed with the brand's QR ID label", () => {
+    expect(lookupSynonym(`${brand.name} QR ID`)).toEqual({
+      target: { kind: "field", name: "qrId" },
+      guess: false,
+    });
   });
 
   it("ignores case and punctuation", () => {

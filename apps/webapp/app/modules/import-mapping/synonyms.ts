@@ -16,6 +16,7 @@
  * @see {@link file://./heuristics.ts} the matcher that reads this table
  */
 import { CustomFieldType } from "@prisma/client";
+import { brand } from "~/config/brand";
 import type { AssetCsvHeader } from "./fields";
 
 /**
@@ -275,7 +276,8 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     target: field("qrId"),
-    headings: ["shelf qr", "shelf qr id"],
+    // The upstream names stay, for sheets exported before the rename
+    headings: ["shelf qr", "shelf qr id", `${brand.name} qr id`],
   },
   {
     target: field("barcode_Code128"),
