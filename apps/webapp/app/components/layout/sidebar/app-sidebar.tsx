@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { SourceCodeLink } from "~/components/brand/source-code-link";
 import { ShelfSidebarLogo } from "~/components/marketing/logos";
 import { useSidebarNavItems } from "~/hooks/use-sidebar-nav-items";
 import OrganizationSelector from "./organization-selector";
@@ -36,6 +37,7 @@ export default function AppSidebar(props: AppSidebarProps) {
       <SidebarFooter>
         <SidebarNav className="p-0" items={bottomMenuItems} />
         <SidebarUserMenu />
+        <SourceCodeLink className="self-center group-data-[collapsible=icon]:hidden" />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

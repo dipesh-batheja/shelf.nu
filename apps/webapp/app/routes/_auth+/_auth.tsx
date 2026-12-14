@@ -1,4 +1,5 @@
 import { Link, useMatches, Outlet } from "react-router";
+import { SourceCodeLink } from "~/components/brand/source-code-link";
 import { ErrorContent } from "~/components/errors";
 import { ShelfSymbolLogo } from "~/components/marketing/logos";
 import SubHeading from "~/components/shared/sub-heading";
@@ -34,6 +35,7 @@ export default function App() {
         <div className=" w-[360px]">
           <Outlet />
         </div>
+        <SourceCodeLink className="mt-8" />
       </div>
       <aside className="relative hidden h-full flex-col items-end justify-end p-8 lg:flex lg:w-[700px] xl:w-[900px]">
         {/* eslint-disable react/jsx-no-target-blank */}
