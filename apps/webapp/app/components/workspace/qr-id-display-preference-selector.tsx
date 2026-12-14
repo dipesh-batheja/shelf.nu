@@ -10,6 +10,7 @@ import {
 } from "@radix-ui/react-popover";
 import { CheckIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
 import { AssetCodeBadge } from "~/components/assets/asset-code-badge";
+import { brand } from "~/config/brand";
 import { handleActivationKeyPress } from "~/utils/keyboard";
 import { tw } from "~/utils/tw";
 import When from "../when/when";
@@ -43,7 +44,7 @@ const BASE_OPTIONS: Option[] = [
   {
     value: "QR_ID",
     label: "QR Code ID",
-    description: "Shelf-generated — every asset has one (e.g., abc123xyz)",
+    description: `${brand.name}-generated — every asset has one (e.g., abc123xyz)`,
     exampleValue: "abc123xyz",
   },
   {

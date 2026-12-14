@@ -26,6 +26,7 @@
  * @see {@link file://./service.server.ts} sendPush, which delivers these
  * @see {@link file://./types.ts} PushMessage and PushCategory
  */
+import { brand } from "~/config/brand";
 import { AUDIT_REMINDER_TIMEFRAMES } from "~/modules/audit/constants";
 import type { AuditReminder } from "~/modules/audit/constants";
 import type { BookingEventType } from "~/modules/booking/notification-recipients.server";
@@ -102,7 +103,7 @@ export type PushEvent = keyof PushContexts;
 export type PushMessageDraft = Omit<PushMessage, "userIds">;
 
 /** The site name every booking and audit email subject ends with. */
-const EMAIL_SUBJECT_SUFFIX = " - shelf.nu";
+const EMAIL_SUBJECT_SUFFIX = ` - ${brand.name}`;
 
 /** Each booking event's title, naming the booking. */
 const BOOKING_TITLES: Record<

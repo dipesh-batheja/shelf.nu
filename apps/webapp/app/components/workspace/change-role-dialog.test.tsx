@@ -12,6 +12,7 @@ import { OrganizationRoles } from "@prisma/client";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type * as BrandModule from "~/config/brand";
 import { ROLE_DESCRIPTIONS } from "~/utils/permissions/role-access";
 
 import { ChangeRoleDialog } from "./change-role-dialog";
@@ -19,6 +20,13 @@ import { ROLES_HELP_URL } from "../settings/roles-help-link";
 
 /** Whether the viewer owns the workspace, per case. */
 const viewer = { ownsWorkspace: false };
+
+// why: the vendor's help links are hidden in this white-label build; these
+// tests cover the screen with them on
+vi.mock("~/config/brand", async (importOriginal) => {
+  const { brand } = await importOriginal<typeof BrandModule>();
+  return { brand: { ...brand, vendorLinks: true } };
+});
 
 // why: the dialog's three fetchers load counts and recipients from the server;
 // idle stubs with no data keep the render about the role list.

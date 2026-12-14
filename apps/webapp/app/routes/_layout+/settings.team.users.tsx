@@ -21,6 +21,7 @@ import { InfoTooltip } from "~/components/shared/info-tooltip";
 import { Td, Th } from "~/components/table";
 import { SSOUserBadge } from "~/components/user/sso-user-badge";
 import { TeamUsersActionsDropdown } from "~/components/workspace/users-actions-dropdown";
+import { brand } from "~/config/brand";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import type { TeamMembersWithUserOrInvite } from "~/modules/settings/service.server";
 import { getPaginatedAndFilterableSettingUsers } from "~/modules/settings/service.server";
@@ -164,12 +165,18 @@ export default function UserTeamSetting() {
       <ContextualModal />
 
       <p className="mb-6 text-xs text-gray-600">
-        Users by default have a mail registered in shelf and can get reminders,
-        log in or perform other actions. Read more about our{" "}
-        <Link to={ROLES_HELP_URL} target="_blank" className="underline">
-          permissions here
-        </Link>
-        .
+        Users by default have a mail registered in {brand.name} and can get
+        reminders, log in or perform other actions.
+        {brand.vendorLinks ? (
+          <>
+            {" "}
+            Read more about our{" "}
+            <Link to={ROLES_HELP_URL} target="_blank" className="underline">
+              permissions here
+            </Link>
+            .
+          </>
+        ) : null}
       </p>
 
       <ListContentWrapper>

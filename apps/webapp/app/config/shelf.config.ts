@@ -9,6 +9,7 @@ import {
   SEND_ONBOARDING_EMAIL,
   SHOW_HOW_DID_YOU_FIND_US,
 } from "~/utils/env";
+import { brand } from "./brand";
 import { Config } from "./types";
 
 export const config: Config = {
@@ -19,12 +20,9 @@ export const config: Config = {
   disableSSO: DISABLE_SSO || false,
   enableScim: ENABLE_SCIM || false,
 
-  logoPath: {
-    fullLogo: "/static/images/logo-full-color(x2).png",
-    symbol: "/static/images/shelf-symbol.png",
-  },
-  faviconPath: "/static/favicon.ico",
-  emailPrimaryColor: "#EF6820",
+  logoPath: brand.logoPath,
+  faviconPath: brand.faviconPath,
+  emailPrimaryColor: brand.colors.primary.DEFAULT,
   showHowDidYouFindUs: SHOW_HOW_DID_YOU_FIND_US || false,
   collectBusinessIntel:
     COLLECT_BUSINESS_INTEL || SHOW_HOW_DID_YOU_FIND_US || false,

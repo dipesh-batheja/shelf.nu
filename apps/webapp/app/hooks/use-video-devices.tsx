@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Button } from "~/components/shared/button";
 import { Spinner } from "~/components/shared/spinner";
+import { brand } from "~/config/brand";
 
 /**
  * Content for the camera-permissions UI. Declared at module scope (rather
@@ -26,8 +27,8 @@ function DevicesPermissionContent({
     return (
       <>
         <p>
-          Permissions have been denied. You need to allow shelf to use your
-          device's camera to scan QR codes.
+          Permissions have been denied. You need to allow {brand.name} to use
+          your device's camera to scan QR codes.
         </p>
         <Button
           type="button"

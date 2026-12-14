@@ -1,4 +1,5 @@
 import { Link, useFetcher, useLoaderData } from "react-router";
+import { brand } from "~/config/brand";
 import type { loader } from "~/routes/_layout+/home";
 import { tw } from "~/utils/tw";
 import {
@@ -59,13 +60,15 @@ export default function OnboardingChecklist() {
                     </p>
                   </div>
                   <div className="flex gap-3">
-                    <Link
-                      to="https://www.shelf.nu/knowledge-base/adding-new-assets"
-                      target="_blank"
-                      className=" font-semibold text-gray-600"
-                    >
-                      Learn more
-                    </Link>
+                    {brand.vendorLinks ? (
+                      <Link
+                        to="https://www.shelf.nu/knowledge-base/adding-new-assets"
+                        target="_blank"
+                        className=" font-semibold text-gray-600"
+                      >
+                        Learn more
+                      </Link>
+                    ) : null}
                     <Button variant="link" to="/assets/new">
                       New asset
                     </Button>
@@ -92,8 +95,8 @@ export default function OnboardingChecklist() {
                         Import your assets
                       </h6>
                       <p className=" text-gray-600">
-                        Upload the spreadsheet you use today. Shelf matches its
-                        columns for you to review.
+                        Upload the spreadsheet you use today. {brand.name}{" "}
+                        matches its columns for you to review.
                       </p>
                     </div>
                     <div className="flex gap-3">
@@ -131,13 +134,15 @@ export default function OnboardingChecklist() {
                     </p>
                   </div>
                   <div className="flex gap-3">
-                    <Link
-                      to="https://www.shelf.nu/knowledge-base/using-categories-to-organize-your-asset-inventory"
-                      target="_blank"
-                      className=" font-semibold text-gray-600"
-                    >
-                      Learn more
-                    </Link>
+                    {brand.vendorLinks ? (
+                      <Link
+                        to="https://www.shelf.nu/knowledge-base/using-categories-to-organize-your-asset-inventory"
+                        target="_blank"
+                        className=" font-semibold text-gray-600"
+                      >
+                        Learn more
+                      </Link>
+                    ) : null}
                     <Button variant="link" to="/categories/new">
                       New category
                     </Button>
@@ -209,17 +214,19 @@ export default function OnboardingChecklist() {
                     </h6>
                     <p className=" text-gray-600">
                       Track who has custody over an asset by adding your team
-                      members to shelf.
+                      members to {brand.name}.
                     </p>
                   </div>
                   <div className="flex gap-3">
-                    <Link
-                      to="https://www.shelf.nu/knowledge-base/onboarding-your-team-members"
-                      target="_blank"
-                      className=" font-semibold text-gray-600"
-                    >
-                      Learn more
-                    </Link>
+                    {brand.vendorLinks ? (
+                      <Link
+                        to="https://www.shelf.nu/knowledge-base/onboarding-your-team-members"
+                        target="_blank"
+                        className=" font-semibold text-gray-600"
+                      >
+                        Learn more
+                      </Link>
+                    ) : null}
                     <Button variant="link" to="/settings/team">
                       New team member
                     </Button>
@@ -253,13 +260,15 @@ export default function OnboardingChecklist() {
                     </p>
                   </div>
                   <div className="flex gap-3">
-                    <Link
-                      to="https://www.shelf.nu/knowledge-base/custody-feature-for-long-term-equipment-lend-outs"
-                      target="_blank"
-                      className=" font-semibold text-gray-600"
-                    >
-                      Learn more
-                    </Link>
+                    {brand.vendorLinks ? (
+                      <Link
+                        to="https://www.shelf.nu/knowledge-base/custody-feature-for-long-term-equipment-lend-outs"
+                        target="_blank"
+                        className=" font-semibold text-gray-600"
+                      >
+                        Learn more
+                      </Link>
+                    ) : null}
                   </div>
                 </div>
               </div>
@@ -274,8 +283,8 @@ export default function OnboardingChecklist() {
         <div className="mb-4">
           <h4 className=" text-lg font-semibold">Customize your experience</h4>
           <p className="text-[14px] text-gray-600">
-            Optimize your workflow and use Shelf in way that works for you and
-            your organizations.
+            Optimize your workflow and use {brand.name} in way that works for
+            you and your organizations.
           </p>
         </div>
         <ul className="onboarding-checklist -mx-1 xl:flex xl:flex-wrap">
@@ -300,13 +309,15 @@ export default function OnboardingChecklist() {
                     </p>
                   </div>
                   <div className="flex gap-3">
-                    <Link
-                      to="https://www.shelf.nu/knowledge-base/adding-additional-fields-to-assets"
-                      target="_blank"
-                      className=" font-semibold text-gray-600"
-                    >
-                      Learn more
-                    </Link>
+                    {brand.vendorLinks ? (
+                      <Link
+                        to="https://www.shelf.nu/knowledge-base/adding-additional-fields-to-assets"
+                        target="_blank"
+                        className=" font-semibold text-gray-600"
+                      >
+                        Learn more
+                      </Link>
+                    ) : null}
                     <Button variant="link" to="/settings/custom-fields/new">
                       New custom field
                     </Button>

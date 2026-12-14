@@ -1,3 +1,5 @@
+import { brand } from "~/config/brand";
+
 export function newOwnerEmailText({
   newOwnerName,
   workspaceName,
@@ -27,7 +29,7 @@ This means you now have full control over:
 - User management
 ${subscriptionSection}
 Thanks,
-The Shelf Team
+${brand.emailSignOff}
 `;
 }
 
@@ -60,6 +62,6 @@ As a result:
 - You no longer have access to billing or ownership-level settings
 ${subscriptionSection}
 Thanks,
-The Shelf Team
+${brand.emailSignOff}
 `;
 }

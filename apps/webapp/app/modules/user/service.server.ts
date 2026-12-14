@@ -26,6 +26,7 @@ import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 import type { LoaderFunctionArgs } from "react-router";
 import sharp from "sharp";
 import type { AuthSession } from "@server/session";
+import { brand } from "~/config/brand";
 import { config } from "~/config/shelf.config";
 import type { ExtendedPrismaClient } from "~/database/db.server";
 import { db } from "~/database/db.server";
@@ -1414,7 +1415,7 @@ export async function updateUserEmail({
         // Unique email constraint is being handled automatically by `getSupabaseAdmin().auth.admin.generateLink`
         throw new ShelfError({
           cause,
-          message: "Failed to update email in shelf",
+          message: `Failed to update email in ${brand.name}`,
           additionalData: { userId, newEmail, currentEmail },
           label,
         });
@@ -1768,7 +1769,7 @@ export async function softDeleteUser(id: User["id"]) {
     void sendEmail({
       to: user.email,
       subject: "Your account has been deleted",
-      text: `Your shelf account has been deleted. \n\n Kind regards, \n Shelf Team\n\n`,
+      text: `Your ${brand.name} account has been deleted. \n\n Kind regards, \n ${brand.emailSignOff}\n\n`,
     });
 
     if (error) {

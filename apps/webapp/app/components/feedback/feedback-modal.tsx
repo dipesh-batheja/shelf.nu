@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useFetcher } from "react-router";
 import { useZorm } from "react-zorm";
+import { brand } from "~/config/brand";
 import { useDisabled } from "~/hooks/use-disabled";
 import type { FeedbackErrorContext } from "~/modules/feedback/schema";
 import {
@@ -471,7 +472,7 @@ export default function FeedbackModal({
                     ? "What were you trying to do when this error happened?"
                     : feedbackType === "issue"
                     ? "Tell us about the issue you're experiencing..."
-                    : "Share your idea for improving Shelf..."
+                    : `Share your idea for improving ${brand.name}...`
                 }
                 rows={5}
                 maxLength={5000}

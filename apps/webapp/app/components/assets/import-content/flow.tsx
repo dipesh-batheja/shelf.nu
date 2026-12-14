@@ -30,6 +30,7 @@
  */
 import type { ChangeEvent } from "react";
 import { useEffect, useMemo, useReducer, useRef } from "react";
+import { brand } from "~/config/brand";
 import { useDisabled } from "~/hooks/use-disabled";
 import useFetcherWithReset from "~/hooks/use-fetcher-with-reset";
 import type { ContentImportPreview } from "~/modules/asset-import/types";
@@ -376,8 +377,8 @@ export function ContentImportFlow({
           <h4 id="mapping-review-title">Check how your columns map</h4>
           <p className="text-[14px] text-gray-600">
             {selectedFile ? <b>{selectedFile.name}</b> : "Your file"}: each
-            column goes to the Shelf field on its right. Change any that look
-            wrong, or set them to Skip.
+            column goes to the {brand.name} field on its right. Change any that
+            look wrong, or set them to Skip.
           </p>
 
           <MappingReview
@@ -406,8 +407,8 @@ export function ContentImportFlow({
 
           {duplicateRows.size > 0 ? (
             <p role="alert" className="mt-2 text-[14px] text-error-600">
-              Two or more columns go to the same Shelf field. Fix the rows
-              marked above to continue.
+              Two or more columns go to the same {brand.name} field. Fix the
+              rows marked above to continue.
             </p>
           ) : null}
 

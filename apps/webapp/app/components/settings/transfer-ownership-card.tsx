@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Form, Link, useActionData } from "react-router";
 import { useZorm } from "react-zorm";
 import { z } from "zod";
+import { brand } from "~/config/brand";
 import { useCanTransferOwnership } from "~/hooks/use-can-transfer-ownership";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useDisabled } from "~/hooks/use-disabled";
@@ -71,6 +72,8 @@ type TransferOwnershipCardProps = {
 };
 
 function LearnMoreLink() {
+  if (!brand.vendorLinks) return null;
+
   return (
     <Link
       to={TRANSFER_OWNERSHIP_KB_URL}

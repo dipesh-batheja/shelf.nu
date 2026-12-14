@@ -47,6 +47,7 @@ import {
   TooltipTrigger,
 } from "~/components/shared/tooltip";
 import When from "~/components/when/when";
+import { brand } from "~/config/brand";
 import { db } from "~/database/db.server";
 import { useAssetCustodySources } from "~/hooks/use-asset-custody-sources";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
@@ -1078,7 +1079,7 @@ export default function AssetOverview() {
               {asset?.qrCodes?.[0] ? (
                 <li className="w-full border-b-[1.1px] border-b-gray-100 p-4 last:border-b-0 md:flex">
                   <span className="w-1/4 text-[14px] font-medium text-gray-900 md:min-w-min md:pr-4">
-                    Shelf QR ID
+                    {brand.name} QR ID
                   </span>
                   <div className="mt-1 w-3/5 text-gray-600 md:mt-0">
                     {asset.qrCodes[0].id}
@@ -1446,17 +1447,19 @@ export default function AssetOverview() {
                           content={
                             <>
                               <h6>Barcodes support</h6>
-                              <p>
-                                Want to know more about barcodes? Check out our
-                                knowledge base article on{" "}
-                                <Button
-                                  variant="link"
-                                  target="_blank"
-                                  to="https://www.shelf.nu/knowledge-base/alternative-barcodes"
-                                >
-                                  barcode support
-                                </Button>
-                              </p>
+                              {brand.vendorLinks ? (
+                                <p>
+                                  Want to know more about barcodes? Check out
+                                  our knowledge base article on{" "}
+                                  <Button
+                                    variant="link"
+                                    target="_blank"
+                                    to="https://www.shelf.nu/knowledge-base/alternative-barcodes"
+                                  >
+                                    barcode support
+                                  </Button>
+                                </p>
+                              ) : null}
                             </>
                           }
                         />

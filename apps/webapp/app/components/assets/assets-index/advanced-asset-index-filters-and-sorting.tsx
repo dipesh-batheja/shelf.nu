@@ -23,6 +23,7 @@ import {
   ReorderHint,
   reorderItemProps,
 } from "~/components/shared/reorder-handle";
+import { brand } from "~/config/brand";
 import { useSearchParams } from "~/hooks/search-params";
 import { useAssetIndexView } from "~/hooks/use-asset-index-view";
 import { useDisabled } from "~/hooks/use-disabled";
@@ -523,14 +524,16 @@ function AdvancedFilter() {
                   </div>
                   <span className="inline-block align-middle">Add filter</span>
                 </Button>
-                <Button
-                  variant="block-link-gray"
-                  size="xs"
-                  className="ml-1"
-                  to="mailto:nikolay@shelf.nu?subject=Advanced filtering suggestions"
-                >
-                  Need more filtering options?
-                </Button>
+                {brand.vendorLinks ? (
+                  <Button
+                    variant="block-link-gray"
+                    size="xs"
+                    className="ml-1"
+                    to="mailto:nikolay@shelf.nu?subject=Advanced filtering suggestions"
+                  >
+                    Need more filtering options?
+                  </Button>
+                ) : null}
               </div>
               <div className="ml-8 flex items-center justify-between gap-2">
                 {(filters.length > 0 || lowStockActive) && (

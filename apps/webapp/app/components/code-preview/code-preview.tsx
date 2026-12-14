@@ -6,6 +6,7 @@ import { toPng } from "html-to-image";
 import { useReactToPrint } from "react-to-print";
 import { BarcodeDisplay } from "~/components/barcode/barcode-display";
 import { Button } from "~/components/shared/button";
+import { brand } from "~/config/brand";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useOrganizationRoles } from "~/hooks/use-organization-roles";
 import { useRoleAccess } from "~/hooks/use-role-access";
@@ -160,7 +161,7 @@ export const CodePreview = ({
       codes.push({
         id: qrObj.qr.id,
         type: "qr",
-        label: "Shelf QR Code",
+        label: `${brand.name} QR Code`,
         qrData: {
           size: qrObj.qr.size,
           src: qrObj.qr.src,
@@ -351,9 +352,9 @@ export const CodePreview = ({
                   ? {
                       reason: isOwner ? (
                         <>
-                          Shelf QR codes are included in every plan. Adding
-                          other barcodes, like Code128 or a QR code from another
-                          system, needs the Alternative Barcodes add-on.{" "}
+                          {brand.name} QR codes are included in every plan.
+                          Adding other barcodes, like Code128 or a QR code from
+                          another system, needs the Alternative Barcodes add-on.{" "}
                           <UnlockBarcodesModal
                             triggerVariant="link"
                             triggerLabel="Learn more"
@@ -361,10 +362,10 @@ export const CodePreview = ({
                         </>
                       ) : (
                         <>
-                          Shelf QR codes are included in every plan. Adding
-                          other barcodes needs the Alternative Barcodes add-on:
-                          contact your workspace owner to enable it, or get in
-                          touch with{" "}
+                          {brand.name} QR codes are included in every plan.
+                          Adding other barcodes needs the Alternative Barcodes
+                          add-on: contact your workspace owner to enable it, or
+                          get in touch with{" "}
                           <CrispButton variant="link">sales</CrispButton>.
                         </>
                       ),
@@ -478,7 +479,7 @@ export const QrLabel = React.forwardRef<HTMLDivElement, QrLabelProps>(
           {showShelfBranding ? (
             <div>
               Powered by{" "}
-              <span className="font-semibold text-black">shelf.nu</span>
+              <span className="font-semibold text-black">{brand.name}</span>
             </div>
           ) : null}
         </div>
@@ -531,7 +532,7 @@ export const BarcodeLabel = React.forwardRef<HTMLDivElement, BarcodeLabelProps>(
           {showShelfBranding ? (
             <div>
               Powered by{" "}
-              <span className="font-semibold text-black">shelf.nu</span>
+              <span className="font-semibold text-black">{brand.name}</span>
             </div>
           ) : null}
         </div>

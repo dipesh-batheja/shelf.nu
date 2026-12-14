@@ -34,6 +34,7 @@ import { z } from "zod";
 import type { AuthSession } from "@server/session";
 import { Button } from "~/components/shared/button";
 import { Spinner } from "~/components/shared/spinner";
+import { brand } from "~/config/brand";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
 import { useDisabled } from "~/hooks/use-disabled";
@@ -404,7 +405,7 @@ export default function LoginCallback() {
     return (
       <div className="flex flex-col gap-4 text-center">
         <h2 className="text-lg font-semibold text-gray-900">
-          Continue to Shelf?
+          Continue to {brand.name}?
         </h2>
         <p className="text-sm text-gray-600">
           You are signing in as{" "}

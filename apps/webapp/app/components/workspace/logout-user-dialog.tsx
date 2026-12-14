@@ -17,6 +17,7 @@
 import { useEffect } from "react";
 import type { User } from "@prisma/client";
 import { useFetcher } from "react-router";
+import { brand } from "~/config/brand";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useFetcherOutcomeSinceOpen } from "~/hooks/use-fetcher-error-since-open";
 import { Button } from "../shared/button";
@@ -66,13 +67,13 @@ export function LogoutUserDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent aria-describedby="logout-user-description">
         <AlertDialogHeader>
-          <AlertDialogTitle>Log out of Shelf</AlertDialogTitle>
+          <AlertDialogTitle>Log out of {brand.name}</AlertDialogTitle>
           <AlertDialogDescription id="logout-user-description">
             You are about to log out{" "}
             <strong>{name ? `${name} (${email})` : email}</strong>. They are
-            signed out of Shelf on every device, including the mobile app, and
-            must sign in again through your identity provider. Their role is
-            refreshed from your identity provider when they do.
+            signed out of {brand.name} on every device, including the mobile
+            app, and must sign in again through your identity provider. Their
+            role is refreshed from your identity provider when they do.
           </AlertDialogDescription>
         </AlertDialogHeader>
 

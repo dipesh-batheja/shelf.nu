@@ -27,6 +27,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "~/components/shared/dropdown";
+import { brand } from "~/config/brand";
 
 import { useControlledDropdownMenu } from "~/hooks/use-controlled-dropdown-menu";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
@@ -284,7 +285,7 @@ export function TeamUsersActionsDropdown({
                     }}
                   >
                     <span className="flex items-center gap-2">
-                      <LogoutIcon /> Log out of Shelf
+                      <LogoutIcon /> Log out of {brand.name}
                     </span>
                   </Button>
                 ) : null}

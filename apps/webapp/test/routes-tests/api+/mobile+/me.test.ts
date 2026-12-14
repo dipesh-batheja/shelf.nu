@@ -310,7 +310,7 @@ describe("GET /api/mobile/me", () => {
         "org-2",
         true,
         "disabled",
-        "This workspace has been disabled. Contact Shelf support for more information.",
+        "This workspace has been disabled. Contact Asset Tracker support for more information.",
         "EUR",
       ],
     ]);

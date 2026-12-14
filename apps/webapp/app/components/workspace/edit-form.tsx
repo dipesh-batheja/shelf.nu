@@ -11,6 +11,7 @@ import { useZorm } from "react-zorm";
 import { z } from "zod";
 import { updateDynamicTitleAtom } from "~/atoms/dynamic-title-atom";
 import { fileErrorAtom } from "~/atoms/file";
+import { brand } from "~/config/brand";
 import { useAutoFocus } from "~/hooks/use-auto-focus";
 import { useDisabled } from "~/hooks/use-disabled";
 import { useRoleAccess } from "~/hooks/use-role-access";
@@ -278,8 +279,8 @@ const WorkspaceGeneralEditForms = ({
           subHeading={
             canHideShelfBranding ? (
               <p>
-                Control whether the "Powered by Shelf.nu" footer appears on QR
-                and barcode labels.
+                Control whether the "Powered by {brand.name}" footer appears on
+                QR and barcode labels.
               </p>
             ) : (
               <p>
@@ -291,7 +292,7 @@ const WorkspaceGeneralEditForms = ({
                 >
                   Upgrade your plan
                 </Button>{" "}
-                to hide Shelf branding on labels.
+                to hide {brand.name} branding on labels.
               </p>
             )
           }
@@ -319,13 +320,14 @@ const WorkspaceGeneralEditForms = ({
                   canHideShelfBranding ? "text-gray-700" : "text-gray-400"
                 )}
               >
-                Display Shelf branding on labels
+                Display {brand.name} branding on labels
               </label>
               <p
                 id="showShelfBranding-desc"
                 className="text-[14px] text-gray-600"
               >
-                Toggle Shelf branding on downloadable QR and barcode labels.
+                Toggle {brand.name} branding on downloadable QR and barcode
+                labels.
               </p>
             </div>
           </div>
@@ -677,8 +679,8 @@ const WorkspaceSSOEditForm = ({ className }: Props) => {
             Spell out the convention so owners don't paste the wrong value. */}
         <div className="rounded border border-gray-200 bg-gray-50 p-3 text-[14px] text-gray-600">
           <p>
-            Map your identity provider's groups to Shelf roles below. You only
-            need to map the roles you use — <b>at least one</b> mapping is
+            Map your identity provider's groups to {brand.name} roles below. You
+            only need to map the roles you use — <b>at least one</b> mapping is
             required, the rest can be left blank.
           </p>
           <p className="mt-2">

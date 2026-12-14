@@ -150,7 +150,7 @@ export default function NotificationSettings() {
           Push notifications
         </h3>
         <p className="mt-1 text-sm text-gray-600">
-          Push arrives on phones where you are signed in to the Shelf app.
+          Push arrives on phones where you are signed in to the mobile app.
         </p>
         {pushAvailable ? null : (
           <p className="mt-4 rounded border border-warning-300 bg-warning-25 p-4 text-sm text-warning-700">

@@ -92,7 +92,7 @@ describe("NewVersionPrompt", () => {
     const banner = screen.getByRole("status");
     expect(banner).toHaveTextContent("New version available");
     expect(banner).toHaveTextContent(
-      "Reload to get the latest version of Shelf."
+      "Reload to get the latest version of Asset Tracker."
     );
     expect(screen.getByRole("button", { name: "Reload" })).toBeInTheDocument();
   });

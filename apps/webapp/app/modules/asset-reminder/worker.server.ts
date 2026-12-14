@@ -1,5 +1,6 @@
 import type { AssetReminder, Prisma, User } from "@prisma/client";
 import type PgBoss from "pg-boss";
+import { brand } from "~/config/brand";
 import { db } from "~/database/db.server";
 import { sendEmail } from "~/emails/mail.server";
 import { PUSH_MESSAGES } from "~/modules/push/messages";
@@ -398,7 +399,7 @@ const ASSET_SCHEDULER_EVENT_HANDLERS: Record<
         });
 
         sendEmail({
-          subject: "⏰ Asset Reminder Notice - Shelf",
+          subject: `⏰ Asset Reminder Notice - ${brand.name}`,
           to: user.email,
           text: assetAlertEmailText({
             asset: reminder.asset,

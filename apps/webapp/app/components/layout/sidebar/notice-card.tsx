@@ -1,6 +1,7 @@
 import { useFetcher, useLoaderData } from "react-router";
 import { XIcon } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
+import { brand } from "~/config/brand";
 import type { loader } from "~/routes/_layout+/_layout";
 
 export const SidebarNoticeCard = () => {
@@ -13,11 +14,12 @@ export const SidebarNoticeCard = () => {
       fetcher.formData.get("noticeCardVisibility") === "hidden";
   }
 
-  return optimisticHideNoticeCard ? null : (
+  // It promotes the vendor's mobile app and tutorial
+  return !brand.vendorLinks || optimisticHideNoticeCard ? null : (
     <div className="support-banner mb-6 hidden rounded border bg-gray-50 px-2 py-3 md:block">
       <div className="flex justify-between align-middle">
         <h5 className="mb-1 font-semibold text-gray-900">
-          Install Shelf for Mobile
+          Install {brand.name} for Mobile
         </h5>
         <div className="mt-[-6px]">
           <fetcher.Form
@@ -33,11 +35,12 @@ export const SidebarNoticeCard = () => {
       </div>
 
       <p className="text-gray-600">
-        Always available access to shelf, with all features you have on desktop.
+        Always available access to {brand.name}, with all features you have on
+        desktop.
       </p>
       <img
         src="/static/images/carlos-support.jpg"
-        alt="Carlos support shelf.nu"
+        alt={`Carlos support ${brand.name}`}
         className="my-4 rounded"
       />
       <p>

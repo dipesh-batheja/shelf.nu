@@ -1,6 +1,7 @@
 import type { Organization, SsoDetails } from "@prisma/client";
 import { isAuthApiError } from "@supabase/supabase-js";
 import type { AuthSession } from "@server/session";
+import { brand } from "~/config/brand";
 import { db } from "~/database/db.server";
 import {
   deleteAuthAccount,
@@ -48,8 +49,7 @@ async function findSsoCallbackUserByEmail(email: string) {
       cause: null,
       status: 409,
       title: "Account needs attention",
-      message:
-        "More than one Shelf account uses this email address. Please contact our support team so we can sign you in to the right one.",
+      message: `More than one ${brand.name} account uses this email address. Please contact our support team so we can sign you in to the right one.`,
       // The email stays out of the logs: the ids identify the accounts
       // without carrying personal data.
       additionalData: { userIds: matches.map((m) => m.id) },
@@ -210,8 +210,7 @@ function createEmailAccountExistsError() {
   return new ShelfError({
     cause: null,
     title: "Account not on single sign-on yet",
-    message:
-      "This email already has a Shelf account that has not been moved to single sign-on yet. Ask your Shelf administrator or our support team to convert it: you keep all your data and workspaces, and can then sign in with SSO.",
+    message: `This email already has a ${brand.name} account that has not been moved to single sign-on yet. Ask your ${brand.name} administrator or our support team to convert it: you keep all your data and workspaces, and can then sign in with SSO.`,
     label: "Auth",
     shouldBeCaptured: false,
   });

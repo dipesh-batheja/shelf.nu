@@ -38,6 +38,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "~/components/shared/tooltip";
+import { brand } from "~/config/brand";
 import { useFormatPrefs } from "~/hooks/use-format-prefs";
 import type { AssetIndexLoaderData } from "~/routes/_layout+/assets._index";
 import {
@@ -345,9 +346,9 @@ export function ValueField({
                         </h6>
                         <p className="text-xs font-medium text-gray-500">
                           This fields supports barcode scanners. Simply place
-                          your cursor in the field and scan a Shelf QR code with
-                          your barcode scanner. The value will be automatically
-                          filled in for you.
+                          your cursor in the field and scan a {brand.name} QR
+                          code with your barcode scanner. The value will be
+                          automatically filled in for you.
                         </p>
                       </div>
                     </TooltipContent>

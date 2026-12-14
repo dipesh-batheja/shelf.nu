@@ -18,6 +18,7 @@ import CalendarFeedControls from "~/components/calendar/calendar-feed-controls";
 import { ErrorContent } from "~/components/errors";
 import { Card } from "~/components/shared/card";
 import { GrayBadge } from "~/components/shared/gray-badge";
+import { brand } from "~/config/brand";
 import { getMemberCalendarFeeds } from "~/modules/calendar-subscription/service.server";
 import { appendToMetaTitle } from "~/utils/append-to-meta-title";
 import { makeShelfError } from "~/utils/error";
@@ -87,9 +88,9 @@ export default function CalendarsSettings() {
           </h3>
           <p className="mt-1 text-sm text-gray-600">
             Subscribe your external calendar (Google, Apple or Outlook) to a
-            live feed of your Shelf bookings, per workspace. Calendars refresh
-            on their app’s own schedule (often a few hours). Keep these links
-            private — anyone with one can see those bookings.
+            live feed of your {brand.name} bookings, per workspace. Calendars
+            refresh on their app’s own schedule (often a few hours). Keep these
+            links private — anyone with one can see those bookings.
           </p>
         </div>
 

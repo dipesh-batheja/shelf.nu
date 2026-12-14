@@ -320,7 +320,9 @@ describe("sendBookingUpdatedEmail", () => {
     );
 
     expect(toNew.to).toBe("new-custodian@example.com");
-    expect(toNew.subject).toBe("📝 Booking updated (Field kit) - shelf.nu");
+    expect(toNew.subject).toBe(
+      "📝 Booking updated (Field kit) - Asset Tracker"
+    );
     expect(toNew.text).toContain(
       'Your booking "Field kit" has been updated.\n' +
         "Updated by: Jo Display on 30/09/2026, 16:15\n"
@@ -501,7 +503,7 @@ describe("sendCheckinReminder", () => {
       "creator@example.com",
     ]);
     expect(mockedSendEmail.mock.calls[0][0].subject).toBe(
-      "🔔 Checkin reminder (Field kit) - shelf.nu"
+      "🔔 Checkin reminder (Field kit) - Asset Tracker"
     );
     expect(vitest.mocked(sendPush).mock.calls).toEqual([
       [

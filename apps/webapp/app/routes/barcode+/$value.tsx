@@ -4,6 +4,7 @@ import { redirect, data } from "react-router";
 import type { LoaderFunctionArgs } from "react-router";
 import { z } from "zod";
 import { ErrorContent } from "~/components/errors";
+import { brand } from "~/config/brand";
 import { getBarcodeByValue } from "~/modules/barcode/service.server";
 import { setSelectedOrganizationIdCookie } from "~/modules/organization/context.server";
 import { recordScanNonFatal } from "~/modules/scan/service.server";
@@ -39,8 +40,7 @@ export async function loader({ context, request, params }: LoaderFunctionArgs) {
     if (!canUseBarcodes) {
       throw new ShelfError({
         cause: null,
-        message:
-          "Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a Shelf QR code.",
+        message: `Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a ${brand.name} QR code.`,
         additionalData: { value, shouldSendNotification: false },
         label: "Barcode",
         shouldBeCaptured: false,

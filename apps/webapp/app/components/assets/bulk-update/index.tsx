@@ -7,6 +7,7 @@
  * @see {@link file://./../../../routes/_layout+/assets.import-update.tsx} Route handler
  */
 import { useState } from "react";
+import { brand } from "~/config/brand";
 import { UpdateImportForm } from "./form";
 import Icon from "../../icons/icon";
 import { Button } from "../../shared/button";
@@ -96,9 +97,9 @@ export const ImportUpdateContent = () => {
                 <p className="mt-1 text-[14px] text-gray-600">
                   <b>Not supported yet:</b> Status, Kit, and Custody can't be
                   bulk-updated via CSV — they have their own dedicated workflows
-                  elsewhere in Shelf. Tracking method is fixed once an asset is
-                  created. These columns will be safely skipped if present in
-                  your file.
+                  elsewhere in {brand.name}. Tracking method is fixed once an
+                  asset is created. These columns will be safely skipped if
+                  present in your file.
                 </p>
               </div>
             </div>

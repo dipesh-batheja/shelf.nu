@@ -12,6 +12,7 @@
  *
  * @see {@link file://./../../routes/_layout+/assets.import.tsx} the caller
  */
+import { brand } from "~/config/brand";
 import { ShelfError } from "~/utils/error";
 import type { ColumnMapping, QuantityTracking } from "./types";
 import {
@@ -74,8 +75,10 @@ export function applyMapping(
     );
     throw new ShelfError({
       cause: null,
-      title: "Two columns share one Shelf field",
-      message: `Each Shelf field can take one column only. Change the mapping for ${clashes.join(
+      title: `Two columns share one ${brand.name} field`,
+      message: `Each ${
+        brand.name
+      } field can take one column only. Change the mapping for ${clashes.join(
         "; "
       )}.`,
       additionalData: {
@@ -97,8 +100,7 @@ export function applyMapping(
     throw new ShelfError({
       cause: null,
       title: "Nothing to import",
-      message:
-        "Every column is set to Skip. Map at least one column to a Shelf field.",
+      message: `Every column is set to Skip. Map at least one column to a ${brand.name} field.`,
       additionalData: { failureReason: "invalid_mapping" },
       label: "Assets",
       status: 400,

@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 import colors from "tailwindcss/colors";
+import { brand } from "./app/config/brand";
 
 export default {
   content: [
@@ -106,20 +107,7 @@ export default {
           800: "#1D2939",
           900: "#101828",
         },
-        primary: {
-          DEFAULT: "#EF6820",
-          25: "#FEFAF5",
-          50: "#FEF6EE",
-          100: "#FDEAD7",
-          200: "#F9DBAF",
-          300: "#F7B27A",
-          400: "#F38744",
-          500: "#EF6820",
-          600: "#EF6820",
-          700: "#EF6820",
-          800: "#932F19",
-          900: "#772917",
-        },
+        primary: brand.colors.primary,
         error: {
           25: "#FFFBFA",
           50: "#FEF3F2",

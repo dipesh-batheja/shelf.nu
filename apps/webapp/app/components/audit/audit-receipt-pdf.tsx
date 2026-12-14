@@ -9,6 +9,7 @@ import {
 } from "@shelf/labels";
 import { AUDIT_PHOTO_KEY } from "@shelf/labels";
 import { useReactToPrint } from "react-to-print";
+import { brand } from "~/config/brand";
 import useApiQuery from "~/hooks/use-api-query";
 import { getAuditStatusLabel } from "~/modules/audit/audit-filter-utils";
 import type { AuditPdfDbResult } from "~/modules/audit/pdf-helpers";
@@ -775,7 +776,7 @@ export const AuditPDFContent = ({
 
       {/* Footer */}
       <div className="mt-8 border-t border-gray-300 pt-4 text-center text-xs text-gray-500">
-        Generated on <DateS date={new Date()} /> | Powered by shelf.nu
+        Generated on <DateS date={new Date()} /> | Powered by {brand.name}
       </div>
     </div>
   );

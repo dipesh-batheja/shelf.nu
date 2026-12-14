@@ -21,6 +21,7 @@ import {
   scannerActionToRestore,
   VIEW_ASSET_ACTION,
 } from "~/components/scanner/drawer/restore-scanner-action";
+import { brand } from "~/config/brand";
 import { db } from "~/database/db.server";
 import { useCurrentOrganization } from "~/hooks/use-current-organization";
 import { useFillViewportHeight } from "~/hooks/use-fill-viewport-height";
@@ -291,7 +292,7 @@ const QRScanner = () => {
             triggerError();
             setErrorTitle("Barcode scanning disabled");
             setErrorMessage(
-              "Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a Shelf QR code."
+              `Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a ${brand.name} QR code.`
             );
             setScanMessage("");
             isNavigating.current = false;

@@ -31,6 +31,7 @@ import { data, useFetcher } from "react-router";
 import { z } from "zod";
 import { Button } from "~/components/shared/button";
 import { Spinner } from "~/components/shared/spinner";
+import { brand } from "~/config/brand";
 import { config } from "~/config/shelf.config";
 import { useSearchParams } from "~/hooks/search-params";
 import { SsoAccountLinkedNotice } from "~/modules/auth/components/sso-account-linked-notice";
@@ -154,8 +155,7 @@ export async function action({ request }: ActionFunctionArgs) {
             cause: null,
             status: 409,
             title: "Account needs attention",
-            message:
-              "Your Shelf account is not linked to this single sign-on login yet. Please contact support.",
+            message: `Your ${brand.name} account is not linked to this single sign-on login yet. Please contact support.`,
             additionalData: {
               authUserId: authSession.userId,
               userId: user.id,
@@ -268,7 +268,7 @@ export default function MobileLoginCallback() {
     (result && "error" in result ? result.error?.message : undefined) ??
     providerError ??
     // Without a code this page was not reached from a sign-in the app started.
-    (code ? undefined : "Please start the sign-in from the Shelf app.");
+    (code ? undefined : `Please start the sign-in from the mobile app.`);
 
   return (
     <div className="flex justify-center text-center">

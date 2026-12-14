@@ -6,6 +6,7 @@ import {
 } from "@prisma/client";
 import type { Organization, Prisma, TierId, User } from "@prisma/client";
 import type Stripe from "stripe";
+import { brand } from "~/config/brand";
 
 import { db } from "~/database/db.server";
 import { sendEmail } from "~/emails/mail.server";
@@ -1273,7 +1274,7 @@ export async function transferOwnership({
 
     /** Send email to new owner */
     sendEmail({
-      subject: `🎉 You're now the Owner of ${currentOrganization.name} - Shelf`,
+      subject: `🎉 You're now the Owner of ${currentOrganization.name} - ${brand.name}`,
       to: newOwnerUserOrg.user.email,
       text: newOwnerEmailText({
         newOwnerName: resolveUserDisplayName(newOwnerUserOrg.user),

@@ -2,6 +2,7 @@ import { ScanCodeType, ScanSource } from "@prisma/client";
 import { data } from "react-router";
 import type { LoaderFunctionArgs } from "react-router";
 import { z } from "zod";
+import { brand } from "~/config/brand";
 import { db } from "~/database/db.server";
 import { serializeAssetImage } from "~/modules/asset/image-resolution";
 import { getBarcodeByValue } from "~/modules/barcode/service.server";
@@ -72,8 +73,7 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
     if (!canUseBarcodes) {
       throw new ShelfError({
         cause: null,
-        message:
-          "Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a Shelf QR code.",
+        message: `Your workspace does not support scanning barcodes. Contact your workspace owner to activate this feature or try scanning a ${brand.name} QR code.`,
         additionalData: { shouldSendNotification: false },
         label: "Barcode",
         shouldBeCaptured: false,

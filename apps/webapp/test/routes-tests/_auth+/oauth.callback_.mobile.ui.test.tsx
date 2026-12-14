@@ -56,7 +56,7 @@ describe("mobile SSO callback page", () => {
     renderAt("/oauth/callback/mobile");
 
     expect(
-      await screen.findByText("Please start the sign-in from the Shelf app.")
+      await screen.findByText("Please start the sign-in from the mobile app.")
     ).toBeInTheDocument();
     expect(posted).toEqual([]);
   });

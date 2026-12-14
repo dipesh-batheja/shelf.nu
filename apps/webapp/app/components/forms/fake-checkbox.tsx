@@ -7,7 +7,7 @@ type FakeCheckboxProps = SVGProps<SVGSVGElement> & {
 
 export const FakeCheckbox = ({
   checked,
-  fillColor = "#FEF6EE",
+  fillColor = "#EFF6FF",
   ...svgProps
 }: FakeCheckboxProps) =>
   checked ? (

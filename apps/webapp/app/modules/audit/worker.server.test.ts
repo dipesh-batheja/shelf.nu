@@ -123,8 +123,8 @@ describe("audit reminder and overdue jobs", () => {
 
       await vi.waitFor(() => expect(sendEmail).toHaveBeenCalledTimes(2));
       expect(vi.mocked(sendEmail).mock.calls.map(([p]) => p.subject)).toEqual([
-        `${heading}: "Q4 count" - shelf.nu`,
-        `${heading}: "Q4 count" - shelf.nu`,
+        `${heading}: "Q4 count" - Asset Tracker`,
+        `${heading}: "Q4 count" - Asset Tracker`,
       ]);
       expect(vi.mocked(sendPush).mock.calls).toEqual([
         [

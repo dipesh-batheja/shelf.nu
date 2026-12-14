@@ -18,6 +18,7 @@ import {
 } from "@radix-ui/react-popover";
 import { ChevronRight } from "~/components/icons/library";
 import { Button } from "~/components/shared/button";
+import { brand } from "~/config/brand";
 import { IMPORT_FIELDS, getImportField } from "~/modules/import-mapping/fields";
 import type { ColumnTarget } from "~/modules/import-mapping/types";
 import {
@@ -225,9 +226,9 @@ export function TargetSelect({
         <Button
           type="button"
           variant="secondary"
-          aria-label={`Shelf field for column ${source}: ${describeTarget(
-            value
-          )}`}
+          aria-label={`${
+            brand.name
+          } field for column ${source}: ${describeTarget(value)}`}
           aria-describedby={describedBy}
           className={tw(
             "w-full justify-start whitespace-nowrap font-normal [&_span]:max-w-full [&_span]:truncate",
@@ -244,7 +245,7 @@ export function TargetSelect({
           className="z-[999999] mt-2 max-h-[360px] w-[320px] overflow-auto rounded-md border border-gray-200 bg-white shadow-md"
         >
           <input
-            aria-label="Search Shelf fields"
+            aria-label={`Search ${brand.name} fields`}
             aria-controls={listId}
             placeholder="Search fields..."
             className="w-full border-0 border-b border-gray-200 px-4 py-2 text-[14px] focus:ring-0"
@@ -254,7 +255,7 @@ export function TargetSelect({
             }
             onKeyDown={handleKeyDown}
           />
-          <div id={listId} role="listbox" aria-label="Shelf fields">
+          <div id={listId} role="listbox" aria-label={`${brand.name} fields`}>
             {visible.map((option, index) => {
               const selected =
                 option.target.kind === value.kind &&
